@@ -1,6 +1,6 @@
 # Análise Multifatorial de Agressividade e Polarização em Discussões no Letterboxd (Cinema Brasileiro)
 
-> **Projeto Orientado em Computação II (POC II — TCC em Ciência da Computação, DCC/UFMG, 2026/2)**  
+> **Projeto Orientado em Computação II (POC II — Ciência da Computação, DCC/UFMG, 2026/2)**  
 > **Autor:** Caio Santana Trigueiro (`caiosantana@dcc.ufmg.br`)  
 > **Orientador:** Prof. Wagner Meira Jr. (`meira@dcc.ufmg.br`)
 

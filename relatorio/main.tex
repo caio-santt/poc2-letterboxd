@@ -1,5 +1,5 @@
 % ==============================================================================
-% PROJETO ORIENTADO EM COMPUTACAO II (TCC---DCC/UFMG)
+% PROJETO ORIENTADO EM COMPUTACAO II (POC II---DCC/UFMG)
 % Formato: Artigo Cientifico IEEE (IEEEtran)---Compativel com Overleaf (pdfLaTeX)
 % Autor: Caio Santana Trigueiro | Orientador: Prof. Wagner Meira Jr.
 % ==============================================================================
@@ -28,7 +28,7 @@
 \hypersetup{
   pdftitle={Análise Multifatorial de Agressividade e Polarização em Discussões sobre o Cinema Brasileiro na Plataforma Letterboxd},
   pdfauthor={Caio Santana Trigueiro; Wagner Meira Jr.},
-  pdfsubject={Trabalho de Conclusão de Curso (POC II) — Bacharelado em Ciência da Computação, DCC/UFMG, 2026/2},
+  pdfsubject={Projeto Orientado em Computação II (POC II) — Bacharelado em Ciência da Computação, DCC/UFMG, 2026/2},
   pdfkeywords={Letterboxd, cinema brasileiro, ciência social computacional, grandes modelos de linguagem, toxicidade, ad hominem, polarização, crítica cultural}
 }
 
@@ -74,7 +74,7 @@
 \begin{document}
 
 \title{Análise Multifatorial de Agressividade e Polarização em Discussões sobre o Cinema Brasileiro na Plataforma Letterboxd%
-\thanks{Trabalho de Conclusão de Curso (Projeto Orientado em Computação II --- POC II), Bacharelado em Ciência da Computação, Departamento de Ciência da Computação (DCC), Universidade Federal de Minas Gerais (UFMG), Belo Horizonte, MG, Brasil, 2026/2. Orientador: Prof.\ Wagner Meira Jr. Código-fonte, scripts estatísticos, pôster final e sumários agregados disponíveis em \url{https://github.com/caio-santt/poc2-letterboxd}.}}
+\thanks{Projeto Orientado em Computação II (POC II), Bacharelado em Ciência da Computação, Departamento de Ciência da Computação (DCC), Universidade Federal de Minas Gerais (UFMG), Belo Horizonte, MG, Brasil, 2026/2. Orientador: Prof.\ Wagner Meira Jr. Código-fonte, scripts estatísticos, pôster final e sumários agregados disponíveis em \url{https://github.com/caio-santt/poc2-letterboxd}.}}
 
 \author{
 \IEEEauthorblockN{Caio Santana Trigueiro}
@@ -123,7 +123,7 @@ Apesar da crescente relevância de comunidades verticalizadas de crítica cultur
 
 Responder a essa pergunta impõe um desafio metodológico central. Em reviews de cinema, termos agressivos, profanos ou semanticamente negativos são rotineiramente usados para descrever enredos violentos (como crime urbano, ditadura ou terror) ou expressar crítica dura e legítima ao produto cultural (\emph{``roteiro patético, direção amadora''}). Detectores tradicionais de sentimento e classificadores superficiais de toxicidade baseados em léxicos falham sistematicamente nesse domínio, confundindo crítica estética ácida com ataques pessoais (\emph{ad hominem}) direcionados a outros usuários \cite{Pang2008,Davidson2017,Zampieri2019}.
 
-O presente Trabalho de Conclusão de Curso (TCC) na Universidade Federal de Minas Gerais (UFMG) enfrentou esse problema em duas etapas complementares. Na primeira etapa (\textbf{POC I}) \cite{Trigueiro2025POC1}, desenvolvemos um coletor em larga escala \cite{RepoLetterboxdSpider} que produziu um conjunto de dados inédito sobre o cinema brasileiro no Letterboxd, viabilizando também um estudo publicado no WebMedia'2025 sobre a normalização algorítmica das notas na plataforma \cite{Trigueiro2025WebMedia}. Nesta segunda etapa (\textbf{POC II}) \cite{RepoPOC2Letterboxd}, expandimos a infraestrutura de coleta e enriquecimento e aplicamos Grandes Modelos de Linguagem (LLMs) locais com saída estruturada e protocolo de \textbf{anotação cega} (\emph{blind prompting}) sobre o corpus integral de discussões e reviews pareadas ($N = 70.920$ registros em 660 filmes), separando crítica à obra de agressividade interpessoal.
+O presente Projeto Orientado em Computação na Universidade Federal de Minas Gerais (UFMG) enfrentou esse problema em duas etapas complementares. Na primeira etapa (\textbf{POC I}) \cite{Trigueiro2025POC1}, desenvolvemos um coletor em larga escala \cite{RepoLetterboxdSpider} que produziu um conjunto de dados inédito sobre o cinema brasileiro no Letterboxd, viabilizando também um estudo publicado no WebMedia'2025 sobre a normalização algorítmica das notas na plataforma \cite{Trigueiro2025WebMedia}. Nesta segunda etapa (\textbf{POC II}) \cite{RepoPOC2Letterboxd}, expandimos a infraestrutura de coleta e enriquecimento e aplicamos Grandes Modelos de Linguagem (LLMs) locais com saída estruturada e protocolo de \textbf{anotação cega} (\emph{blind prompting}) sobre o corpus integral de discussões e reviews pareadas ($N = 70.920$ registros em 660 filmes), separando crítica à obra de agressividade interpessoal.
 
 Os objetivos específicos alcançados neste trabalho são:
 \begin{enumerate}
@@ -155,7 +155,7 @@ O avanço dos modelos de linguagem pré-treinados \cite{Qiu2020} e dos LLMs inst
 \label{sec:trajetoria}
 % ==============================================================================
 
-Para contextualizar a base empírica deste artigo sem repetir extensivamente o relatório anterior \cite{Trigueiro2025POC1}, resumimos a seguir a evolução técnica conduzida ao longo dos dois semestres do TCC e da publicação intermediária.
+Para contextualizar a base empírica deste artigo sem repetir extensivamente o relatório anterior \cite{Trigueiro2025POC1}, resumimos a seguir a evolução técnica conduzida ao longo dos dois semestres do projeto orientado e da publicação intermediária.
 
 \subsection{Infraestrutura de Coleta e Dataset Base (POC I)}
 Diante da inexistência de API pública no Letterboxd, desenvolvemos no POC I um crawler modular em Python com Selenium WebDriver \cite{Mitchell2018,Olston2010} (\texttt{letterboxdspider} \cite{RepoLetterboxdSpider}). A arquitetura compreende três estágios independentes --- \emph{discovery} de títulos em \texttt{/films/country/brazil/}, extração de URLs de reviews combinando popularidade, recência e nota, e extração completa dos campos e comentários aninhados --- e incorpora \emph{checkpointing} idempotente, \emph{lock files}, \emph{retry} com \emph{backoff} exponencial e \emph{rate limiting} conservador \mbox{(2--5\,s)} \cite{Trigueiro2025POC1}.
@@ -446,7 +446,7 @@ Os coeficientes revelam nuances teóricas valiosas. Mesmo controlando pela expos
 \label{sec:limitacoes}
 % ==============================================================================
 
-Os resultados obtidos oferecem um panorama empírico abrangente, reprodutível e significativo no escopo de um TCC de graduação ($N = 70.920$, 99,78\% do corpus-alvo). Como em qualquer estudo computacional em larga escala, há limitações técnicas do desenho experimental a considerar, bem como caminhos claros de evolução caso se busque uma futura submissão em conferência ou periódico científico de alto impacto --- que tipicamente exige protocolos adicionais de redundância de modelos e validação manual em maior escala.
+Os resultados obtidos oferecem um panorama empírico abrangente, reprodutível e significativo no escopo de um projeto orientado de graduação ($N = 70.920$, 99,78\% do corpus-alvo). Como em qualquer estudo computacional em larga escala, há limitações técnicas do desenho experimental a considerar, bem como caminhos claros de evolução caso se busque uma futura submissão em conferência ou periódico científico de alto impacto --- que tipicamente exige protocolos adicionais de redundância de modelos e validação manual em maior escala.
 
 \subsection{Limitações Metodológicas}
 Por restrições de tempo computacional, a inferência integral sobre os 70.920 registros utilizou um único modelo (\texttt{mistral-\allowbreak small:\allowbreak 22b}), apoiada por concordância multimodelo completa na atribuição de macrotemas aos 660 filmes ($\kappa = 0,640$) e pelo piloto estratificado ($N=20$) com inspeção qualitativa manual. A rotulagem \emph{zero-shot} por modelo único pode apresentar discordâncias pontuais entre campos correlatos (por exemplo, sobreposição entre \texttt{HOSTILE\_\allowbreak TO\_\allowbreak WORK\_\allowbreak ONLY} e \emph{ad hominem}), evidenciando o valor de pós-validação e calibração humana em escala. Além disso, para respeitar a janela de contexto na inferência via LLM, aplicaram-se tetos de 35 comentários por thread (atingidos por apenas 44 threads, ou 0,12\% do corpus), 2.500 caracteres por review e 600 por comentário, o que pode omitir escaladas tardias em discussões excepcionalmente extensas. Por fim, comentários contendo ataques graves ou assédio removidos previamente pela moderação do Letterboxd ou pelos próprios usuários não figuram na coleta (\emph{survivorship bias}), tornando a taxa de 5,70\% um piso conservador da hostilidade real na plataforma.
