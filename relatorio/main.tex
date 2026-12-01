@@ -23,13 +23,17 @@
 \usepackage{listings}
 \usepackage[hidelinks]{hyperref}
 
-% Ajuste de rotulos para Portugues no IEEEtran
+% Ajuste de rotulos para Portugues/Ingles no IEEEtran
 \addto\captionsbrazilian{%
   \renewcommand{\abstractname}{Resumo}%
   \renewcommand{\IEEEkeywordsname}{Palavras-chave}%
   \renewcommand{\tablename}{TABELA}%
   \renewcommand{\figurename}{Fig.}%
   \renewcommand{\refname}{Refer\^{e}ncias}%
+}
+\addto\captionsenglish{%
+  \renewcommand{\abstractname}{Abstract}%
+  \renewcommand{\IEEEkeywordsname}{Index Terms}%
 }
 
 % Estilo compacto para JSON Schema no Apendice
@@ -230,12 +234,12 @@ Para eliminar qualquer risco de viés de confirmação ou vazamento de variávei
 
 A saída foi imposta via JSON Schema (\emph{Ollama Structured Outputs}, \texttt{temp=0.0}) com 7 campos para threads (3 campos para reviews singulares), conforme detalhado no Apêndice~\ref{app:schema}:
 \begin{enumerate}
-  \item \texttt{review\_attack\_on\_work}: \texttt{NONE}, \texttt{MILD\_OR\_CONSTRUCTIVE} ou \texttt{HARSH\_HOSTILE\_ATTACK\_ON\_WORK};
-  \item \texttt{review\_attack\_on\_people}: \texttt{NONE}, \texttt{PROVOCATION} ou \texttt{DIRECT\_INSULT} (quando a própria review ataca o público);
+  \item \texttt{review\_attack\_on\_work}: \texttt{NONE}, \texttt{MILD\_\allowbreak OR\_\allowbreak CONSTRUCTIVE} ou \texttt{HARSH\_\allowbreak HOSTILE\_\allowbreak ATTACK\_\allowbreak ON\_\allowbreak WORK};
+  \item \texttt{review\_attack\_on\_people}: \texttt{NONE}, \texttt{PROVOCATION} ou \texttt{DIRECT\_\allowbreak INSULT} (quando a própria review ataca o público);
   \item \texttt{review\_is\_ironic\_or\_meme}: booleano;
-  \item \texttt{thread\_dynamics}: \texttt{AGREEMENT\_OR\_FRIENDLY}, \texttt{CIVIL\_DEBATE}, \texttt{HOSTILE\_TO\_WORK\_ONLY} ou \texttt{INTERPERSONAL\_CONFLICT};
-  \item \texttt{comment\_ad\_hominem\_level}: \texttt{NONE}, \texttt{SARCASM\_OR\_PASSIVE\_AGGRESSIVE} ou \texttt{DIRECT\_AD\_HOMINEM\_INSULT};
-  \item \texttt{ad\_hominem\_target}: \texttt{NONE}, \texttt{REVIEW\_AUTHOR}, \texttt{OTHER\_COMMENTERS} ou \texttt{BOTH};
+  \item \texttt{thread\_dynamics}: \texttt{AGREEMENT\_\allowbreak OR\_\allowbreak FRIENDLY}, \texttt{CIVIL\_\allowbreak DEBATE}, \texttt{HOSTILE\_\allowbreak TO\_\allowbreak WORK\_\allowbreak ONLY} ou \texttt{INTERPERSONAL\_\allowbreak CONFLICT};
+  \item \texttt{comment\_ad\_hominem\_level}: \texttt{NONE}, \texttt{SARCASM\_\allowbreak OR\_\allowbreak PASSIVE\_\allowbreak AGGRESSIVE} ou \texttt{DIRECT\_\allowbreak AD\_\allowbreak HOMINEM\_\allowbreak INSULT};
+  \item \texttt{ad\_hominem\_target}: \texttt{NONE}, \texttt{REVIEW\_\allowbreak AUTHOR}, \texttt{OTHER\_\allowbreak COMMENTERS} ou \texttt{BOTH};
   \item \texttt{hostile\_comments\_count}: inteiro $\ge 0$.
 \end{enumerate}
 
@@ -317,12 +321,12 @@ A hipótese H1 foi fortemente confirmada (Fig.~\ref{fig:h1_bait}). Mesmo com a L
 
 O resultado mais revelador emerge ao analisarmos a divergência em relação à média real do filme ($\Delta = r_{\text{review}} - \mu_{\text{filme}}$, $\chi^2 = 901,91, df = 3, p = 3,4 \times 10^{-195}, V = 0,164$, Fig.~\ref{fig:h1_bait}B). O fenômeno é profundamente \textbf{assimétrico}: avaliar muito \textbf{acima} do consenso ($\Delta \ge +0,8\star$, $n = 5.876$) apresenta taxa de \textbf{4,00\%}, estatisticamente indistinguível do consenso ($|\Delta| < 0,8\star$, $n = 20.168$, taxa de \textbf{4,22\%}; $\chi^2 = 0,50, p = 0,480, \text{OR} = 0,95$). Por outro lado, avaliar moderadamente abaixo ($-2,0 < \Delta \le -0,8\star$, $n = 5.368$) dobra o conflito para \textbf{8,59\%}, e avaliar muito abaixo ($\Delta \le -2,0\star$, $n = 2.012$) dispara o \emph{ad hominem} para \textbf{19,58\%} (\textbf{15,90\% de insulto direto} e 17,59\% contra o autor --- $\text{OR} = 5,53$, IC 95\% [4,86; 6,29], risco relativo $4,64\times$ sobre o consenso). Na comunidade, elogiar um filme mal avaliado é tolerado, mas contrariar fortemente o consenso favorável de uma obra atua como gatilho imediato de retaliação pessoal.
 
-\begin{figure*}[t]
+\begin{figure}[t]
   \centering
-  \includegraphics[width=0.88\textwidth]{figs/fig07_macro_themes_hostility.png}
+  \includegraphics[width=\columnwidth]{figs/fig07_macro_themes_hostility.png}
   \caption{Comparação entre agressividade interpessoal (\emph{ad hominem} nos comentários) e ataque hostil à obra nas reviews nos 10 Macro-Temas ($N = 35.464$ threads).}
   \label{fig:themes_hostility}
-\end{figure*}
+\end{figure}
 
 \subsection{H2---Fator Temático e Perfis de Polarização}
 A distribuição de agressividade varia de modo altamente significativo entre os 10 macro-temas ($\chi^2 = 59,32, df = 9, p = 1,8 \times 10^{-9}, V = 0,041$, Fig.~\ref{fig:themes_hostility}). \textbf{Política, História \& Justiça Social} ($n = 5.431$) lidera o ranking de conflito interpessoal com \textbf{6,90\%} de \emph{ad hominem} (5,06\% insulto direto), seguido por \emph{Infância \& Juventude} (6,46\%, impulsionado por obras nostálgicas de forte apelo afetivo como \emph{Turma da Mônica} e \emph{Chico Bento}), \emph{Música, Cultura, Esporte \& Biografias} (6,30\%, onde figuram documentários de celebridades polarizadoras como \emph{Neymar: O Caos Perfeito} e \emph{Davi}), \emph{Crime \& Violência Urbana} (6,23\%, ex.: \emph{Tropa de Elite} e \emph{Cidade de Deus}) e \emph{Comédia, Costumes \& Sátira} (5,98\%). Na extremidade oposta, \emph{Terror, Suspense \& Fantástico} registra quase metade da taxa política (\textbf{3,58\%}), acompanhado de \emph{Religião, Espiritualidade \& Folclore} (4,10\%) e \emph{Drama Familiar \& Cotidiano} (4,94\%). Considerando filmes em que \emph{Política} aparece como tema primário ou secundário ($n = 17.230$), a taxa de \emph{ad hominem} também é superior aos demais (6,04\% vs.\ 5,39\%, $\chi^2 = 6,73, p = 0,0095$).
@@ -422,11 +426,13 @@ Este trabalho completou o ciclo de investigação sobre o cinema brasileiro no L
 O Letterboxd brasileiro não é um ambiente predominantemente tóxico --- 90,54\% das discussões são amigáveis e a comunidade tolera bem críticas negativas construtivas (6,39\% de \emph{ad hominem}) ---, mas episódios de agressividade pessoal (5,70\% das 35.464 threads; 7,91\% nas threads com $\ge 2$ comentários) emergem de forma altamente estruturada diante de quatro gatilhos: (1) dissonância negativa severa frente ao consenso ($\Delta \le -2,0\star \Rightarrow 19,58\%$, $\text{OR}_{\text{ajust}} = 3,34$); (2) contágio de ataques hostis à obra ($\text{OR}_{\text{ajust}} = 1,95$); (3) ``nacionalismo defensivo'' contra avaliações negativas em inglês respondidas em português (36,90\% de \emph{ad hominem}, $\text{OR} = 6,10$); e (4) exposição em títulos \emph{mainstream} ($\ge 50\text{k}$ views). Paralelamente, humor/ironia ($\text{OR}_{\text{ajust}} = 0,47$) e crítica longa fundamentada ($\text{OR}_{\text{ajust}} = 0,33$) exercem forte papel protetor, e a análise de engajamento demonstra que a hostilidade gera mais respostas reativas sem ser recompensada em curtidas.
 
 % ================== REFERENCIAS ==================
+{\sloppy
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}
+}
 
 % ================== APENDICE ==================
-\appendix
+\appendices
 \section{Schema Estruturado e Regras de Anotação Cega}
 \label{app:schema}
 
@@ -461,7 +467,9 @@ Para garantir reprodutibilidade e prevenir vazamento de variáveis (\emph{blind 
                "OTHER_COMMENTERS",
                "BOTH_AUTHOR_AND_COMMENTERS"]
     },
-    "hostile_comments_count": {"type": "integer", "minimum": 0}
+    "hostile_comments_count": {
+      "type": "integer", "minimum": 0
+    }
   }
 }
 \end{lstlisting}
