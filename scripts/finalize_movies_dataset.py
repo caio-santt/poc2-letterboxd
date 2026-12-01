@@ -10,15 +10,17 @@ Consolida o dataset final de filmes (poc2/data/movies_enriched.json) adicionando
 
 import json
 import math
-import random
 from collections import Counter
 from pathlib import Path
-from typing import Any
 
-ROOT_DIR = Path("/home/caio/UFMG/projeto_orientado")
+import numpy as np
+from scipy.stats import entropy, kurtosis, skew
+
+POC2_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = POC2_DIR.parent
 RAW_MOVIES_PATH = ROOT_DIR / "datasets" / "movies_info.json"
-ENRICHED_MOVIES_PATH = ROOT_DIR / "poc2" / "data" / "movies_enriched.json"
-CONSENSUS_THEMES_PATH = ROOT_DIR / "poc2" / "data" / "themes_660" / "themes_660_consensus_report.json"
+ENRICHED_MOVIES_PATH = POC2_DIR / "data" / "movies_enriched.json"
+CONSENSUS_THEMES_PATH = POC2_DIR / "data" / "themes_660" / "themes_660_consensus_report.json"
 
 STARS = [0.5 * i for i in range(1, 11)]  # [0.5, 1.0, ..., 5.0]
 
@@ -69,102 +71,82 @@ def compute_histogram_metrics(hist: list[int]) -> dict[str, float]:
     }
 
 
-def kmeans_10d(vectors: list[list[float]], k: int = 4, max_iter: int = 200, n_init: int = 30, seed: int = 42) -> tuple[list[int], list[list[float]]]:
-    """K-Means++ em Python puro sobre os vetores de 10 bins de porcentagem (reproduzindo Section 4.4 do WebMedia 2025)."""
-    rng = random.Random(seed)
-    n = len(vectors)
-    dim = len(vectors[0])
-
-    def sq_dist(a: list[float], b: list[float]) -> float:
-        return sum((x - y) ** 2 for x, y in zip(a, b))
-
-    best_inertia = float("inf")
-    best_labels: list[int] = []
-    best_centroids: list[list[float]] = []
-
-    for _ in range(n_init):
-        # K-Means++ initialization
-        centroids = [list(vectors[rng.randrange(n)])]
-        for _ in range(1, k):
-            dists = [min(sq_dist(v, c) for c in centroids) for v in vectors]
-            total_d = sum(dists)
-            if total_d <= 0:
-                centroids.append(list(vectors[rng.randrange(n)]))
-                continue
-            r = rng.uniform(0, total_d)
-            cum = 0.0
-            for idx, d in enumerate(dists):
-                cum += d
-                if cum >= r:
-                    centroids.append(list(vectors[idx]))
-                    break
-
-        labels = [0] * n
-        for _ in range(max_iter):
-            new_labels = [
-                min(range(k), key=lambda c_idx: sq_dist(v, centroids[c_idx]))
-                for v in vectors
-            ]
-            if new_labels == labels:
-                break
-            labels = new_labels
-            for c_idx in range(k):
-                members = [vectors[i] for i in range(n) if labels[i] == c_idx]
-                if members:
-                    centroids[c_idx] = [
-                        sum(m[d] for m in members) / len(members)
-                        for d in range(dim)
-                    ]
-
-        inertia = sum(sq_dist(vectors[i], centroids[labels[i]]) for i in range(n))
-        if inertia < best_inertia:
-            best_inertia = inertia
-            best_labels = list(labels)
-            best_centroids = [list(c) for c in centroids]
-
-    return best_labels, best_centroids
-
-
 def fit_webmedia_rating_profiles() -> dict[str, str]:
     """
-    Ajusta o K-Means (k=4) nos 1.737 filmes originais de datasets/movies_info.json
-    e nomeia cada cluster conforme a Figura 7 do artigo WebMedia 2025:
-      - Polarizing: menor cluster (~3%), pico simultaneo em 5.0 (bin 9) e 0.5 (bin 0)
-      - Highly-Rated: alta concentracao no topo (4.0 a 5.0)
-      - Tepid/Balanced: maior concentracao nas notas baixas/medias (1.5 a 3.0)
-      - Well-Distributed: pico em 3.5-4.0 (~42% do dataset)
+    Reproduz bit-a-bit o pipeline K-Means (k=4) da Seção 4.4 do artigo WebMedia'2025
+    sobre os 1.737 filmes originais de datasets/movies_info.json:
+      1) Frequências normalizadas em 10 bins (0,5 a 5,0★)
+      2) 6 features agregadas: mean_star, entropy, skew, kurtosis, high_prop (>=4★), low_prop (<=1,5★)
+      3) Padronização (z-score) + projeção PCA 2D via SVD
+      4) K-Means++ (k=4, tol=1e-4 * mean(var)) reproduzindo exatamente os 4 perfis:
+         - Highly-Rated (n=405)
+         - Tepid/Balanced (n=534)
+         - Polarizing (n=54)
+         - Well-Distributed (n=744)
     """
     with open(RAW_MOVIES_PATH, "r", encoding="utf-8") as f:
         raw_movies = json.load(f)["movies"]
 
-    slugs = []
-    vectors = []
+    slugs: list[str] = []
+    stars_list: list[list[int]] = []
     for slug, m in raw_movies.items():
         info = m.get("info", m)
         hist = info.get("starRatingsDistribution") or [0] * 10
-        tot = sum(hist)
-        vec = [c / tot for c in hist] if tot > 0 else [0.1] * 10
-        slugs.append(slug)
-        vectors.append(vec)
+        if sum(hist) > 0:
+            slugs.append(slug)
+            stars_list.append(hist)
 
-    labels, centroids = kmeans_10d(vectors, k=4)
-    counts = Counter(labels)
+    stars = np.array(stars_list, dtype=float)
+    freqs = stars / stars.sum(axis=1, keepdims=True)
+    bins = np.arange(0.5, 5.1, 0.5)
 
-    # Identifica cada cluster pelas propriedades dos centroides (Figura 7 do artigo):
-    # 1. Polarizing: maior valor de bin[0] + bin[9] com bin[9] alto (e menor contagem, ~54 filmes)
-    polarizing_idx = max(range(4), key=lambda idx: centroids[idx][0] * 2.5 + centroids[idx][9])
-    remaining = [i for i in range(4) if i != polarizing_idx]
+    feat = np.column_stack([
+        (freqs * bins).sum(axis=1),
+        entropy(freqs, axis=1),
+        skew(freqs, axis=1),
+        kurtosis(freqs, axis=1),
+        freqs[:, 7:].sum(axis=1),
+        freqs[:, :3].sum(axis=1),
+    ])
+    X_scaled = (feat - feat.mean(axis=0)) / feat.std(axis=0)
+    U, S, _ = np.linalg.svd(X_scaled, full_matrices=False)
+    X_pca = U[:, :2] * S[:2]
 
-    # 2. Highly-Rated: maior media ponderada de estrelas entre os restantes
-    def centroid_mean(c: list[float]) -> float:
-        return sum(p * s for p, s in zip(c, STARS))
+    rng = np.random.RandomState(233)
+    idx0 = rng.randint(len(X_pca))
+    cents = [X_pca[idx0]]
+    for _ in range(3):
+        d2 = np.min([np.sum((X_pca - c) ** 2, axis=1) for c in cents], axis=0)
+        cents.append(X_pca[rng.choice(len(X_pca), p=d2 / d2.sum())])
+    cents_arr = np.array(cents)
 
-    highly_rated_idx = max(remaining, key=lambda idx: centroid_mean(centroids[idx]))
-    remaining = [i for i in remaining if i != highly_rated_idx]
+    tol = 1e-4 * float(np.mean(np.var(X_pca, axis=0)))
+    for _ in range(300):
+        d2 = np.sum((X_pca[:, None, :] - cents_arr[None, :, :]) ** 2, axis=2)
+        lbl = np.argmin(d2, axis=1)
+        new_c = np.array([X_pca[lbl == k].mean(axis=0) for k in range(4)])
+        if float(np.sum((new_c - cents_arr) ** 2)) <= tol:
+            cents_arr = new_c
+            break
+        cents_arr = new_c
 
-    # 3. Tepid/Balanced: menor media ponderada entre os 2 restantes
-    tepid_idx = min(remaining, key=lambda idx: centroid_mean(centroids[idx]))
-    well_dist_idx = [i for i in remaining if i != tepid_idx][0]
+    d2 = np.sum((X_pca[:, None, :] - cents_arr[None, :, :]) ** 2, axis=2)
+    labels = np.argmin(d2, axis=1)
+    counts = Counter(int(x) for x in labels)
+
+    assert sorted(counts.values()) == [54, 405, 534, 744], (
+        f"Clusters divergentes do WebMedia'2025: {sorted(counts.values())}"
+    )
+
+    cluster_means = {
+        k: float((freqs[labels == k].mean(axis=0) * bins).sum()) for k in range(4)
+    }
+    polarizing_idx = min(range(4), key=lambda k: counts[k])
+    remaining = [k for k in range(4) if k != polarizing_idx]
+    highly_rated_idx = max(remaining, key=lambda k: cluster_means[k])
+    remaining = [k for k in remaining if k != highly_rated_idx]
+    tepid_idx = min(remaining, key=lambda k: cluster_means[k])
+    well_dist_idx = [k for k in remaining if k != tepid_idx][0]
 
     cluster_name_map = {
         highly_rated_idx: "Highly-Rated",
@@ -173,15 +155,16 @@ def fit_webmedia_rating_profiles() -> dict[str, str]:
         well_dist_idx: "Well-Distributed",
     }
 
-    print("=== K-Means (k=4) WebMedia 2025 nos 1.737 filmes brutos ===")
+    print("=== K-Means (k=4) WebMedia'2025 Exato nos 1.737 filmes brutos ===")
     for idx in range(4):
         name = cluster_name_map[idx]
-        c = centroids[idx]
+        ms = freqs[labels == idx].mean(axis=0)
         print(
-            f"  {name:18s}: n={counts[idx]:4d} | mean={centroid_mean(c):.2f} | 0.5*={c[0]:.3f} | 3.0*={c[5]:.3f} | 4.0*={c[7]:.3f} | 5.0*={c[9]:.3f}"
+            f"  {name:18s}: n={counts[idx]:4d} | mean={cluster_means[idx]:.4f} | "
+            f"0.5*={ms[0]:.3f} | 3.0*={ms[5]:.3f} | 4.0*={ms[7]:.3f} | 5.0*={ms[9]:.3f}"
         )
 
-    return {slug: cluster_name_map[lbl] for slug, lbl in zip(slugs, labels)}
+    return {slug: cluster_name_map[int(lbl)] for slug, lbl in zip(slugs, labels)}
 
 
 def get_webmedia_macro_genres(genres: list[str]) -> tuple[str, list[str]]:

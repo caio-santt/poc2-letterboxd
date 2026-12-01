@@ -35,3 +35,4 @@ relatorio/*.out
 relatorio/*.synctex.gz
 relatorio/*.toc
 relatorio/overleaf_bundle.zip
+relatorio/*piloto*.pdf
