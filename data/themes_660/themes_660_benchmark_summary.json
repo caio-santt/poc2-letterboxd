@@ -1,0 +1,16 @@
+[
+  {
+    "model": "mistral-small:22b",
+    "warmup_sec": 37.27,
+    "batch_sec": 486.45,
+    "rate_fps": 1.355,
+    "est_660_min": 8.12
+  },
+  {
+    "model": "olmo-3.1:32b-instruct",
+    "warmup_sec": 27.79,
+    "batch_sec": 577.55,
+    "rate_fps": 1.141,
+    "est_660_min": 9.64
+  }
+]

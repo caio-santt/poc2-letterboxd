@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-11-10T02:33:44.693693+00:00",
+  "parameters": {
+    "min_threads_per_movie": 5,
+    "standalone_min_likes": 5,
+    "standalone_min_words": 15
+  },
+  "raw_dataset": {
+    "total_movies": 1737,
+    "movies_with_at_least_1_thread": 1400,
+    "total_review_lines": 1363662,
+    "duplicate_review_lines_removed": 38,
+    "unique_reviews": 1363624,
+    "unique_threads": 37193,
+    "total_comments": 77460
+  },
+  "filtered_dataset": {
+    "kept_movies": 660,
+    "kept_movies_pct": 38.0,
+    "total_reviews_in_kept_movies": 1229560,
+    "total_reviews_in_kept_movies_pct": 90.17,
+    "kept_threads": 35623,
+    "kept_threads_pct": 95.78,
+    "kept_comments": 74617,
+    "kept_comments_pct": 96.33,
+    "kept_standalone_reviews": 35456,
+    "total_records_for_llm": 71079
+  },
+  "output_files": {
+    "filtered_slugs": "poc2/data/filtered_slugs.txt",
+    "movies_v1_filtered": "poc2/data/movies_v1_filtered.json",
+    "reviews_filtered": "poc2/data/reviews_filtered.jsonl",
+    "threads": "poc2/data/threads.jsonl",
+    "standalone_reviews": "poc2/data/standalone_reviews.jsonl"
+  }
+}

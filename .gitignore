@@ -1,0 +1,37 @@
+# Python / Ambientes
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Datasets brutos, enriquecidos e saídas individuais (preservados localmente e na medusa; não redistribuídos no GitHub público)
+data/*.jsonl
+data/movies_v1_filtered.json
+data/movies_v2_raw.json
+data/movies_enriched.json
+data/pilot_reviews/*.jsonl
+data/pilot_reviews/*.log
+data/themes_660/*.jsonl
+data/themes_660/*.log
+data/themes_660/themes_660_consensus_report.json
+
+# Rascunhos, handoffs e duplicatas piloto do pôster (mantém poster_poc2_final_60x90cm.pdf e poster/figs/)
+poster/HANDOFF_NOVA_SESSAO.md
+poster/memoria_decisoes_e_graficos.md
+poster/estrutura_conteudo_poster.md
+poster/poster_poc2_piloto.html
+poster/poster_poc2_piloto.pdf
+poster/poster_poc2_piloto.png
+
+# Artefatos temporários de LaTeX e pacotes zip de exportação
+relatorio/*.aux
+relatorio/*.bbl
+relatorio/*.blg
+relatorio/*.fdb_latexmk
+relatorio/*.fls
+relatorio/*.log
+relatorio/*.out
+relatorio/*.synctex.gz
+relatorio/*.toc
+relatorio/overleaf_bundle.zip

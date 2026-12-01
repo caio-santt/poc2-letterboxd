@@ -1,0 +1,23 @@
+[
+  {
+    "model": "mistral-small:22b",
+    "warmup_sec": 22.1,
+    "batch_sec": 201.82,
+    "rate_fps": 0.069,
+    "est_660_min": 158.57
+  },
+  {
+    "model": "olmo-3.1:32b-instruct",
+    "warmup_sec": 41.45,
+    "batch_sec": 398.92,
+    "rate_fps": 0.035,
+    "est_660_min": 313.44
+  },
+  {
+    "model": "gpt-oss:120b",
+    "warmup_sec": 157.69,
+    "batch_sec": 623.64,
+    "rate_fps": 0.022,
+    "est_660_min": 490.0
+  }
+]

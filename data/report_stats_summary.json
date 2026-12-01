@@ -1,0 +1,1565 @@
+{
+  "corpus_composition": {
+    "total_target_records": 71079,
+    "total_classified": 70920,
+    "coverage_pct": 99.78,
+    "missing_records": 159,
+    "movies_covered": 660,
+    "threads_classified": 35464,
+    "threads_target": 35623,
+    "threads_coverage_pct": 99.55,
+    "threads_ge2_comments": 15346,
+    "threads_eq1_comment": 20118,
+    "comments_covered": 74018,
+    "comments_target": 74617,
+    "comments_coverage_pct": 99.2,
+    "standalones_classified": 35456,
+    "standalones_target": 35456,
+    "standalones_coverage_pct": 100.0,
+    "wave_counts": {
+      "UNKNOWN": 70920
+    },
+    "poster_snapshot_comparison": {
+      "poster_total": 20768,
+      "poster_threads": 16768,
+      "poster_ad_hom_pct": 6.96,
+      "full_threads_ge2_ad_hom_pct": 7.91,
+      "full_threads_eq1_ad_hom_pct": 4.02,
+      "full_threads_all_ad_hom_pct": 5.7
+    }
+  },
+  "overview": {
+    "threads_review_tone": {
+      "n": 35464,
+      "mild_work": {
+        "n": 8689,
+        "pct": 24.5
+      },
+      "harsh_work": {
+        "n": 4907,
+        "pct": 13.84
+      },
+      "any_work_critique": {
+        "n": 13596,
+        "pct": 38.34
+      },
+      "people_provocation": {
+        "n": 195,
+        "pct": 0.55
+      },
+      "people_insult": {
+        "n": 236,
+        "pct": 0.67
+      },
+      "people_any": {
+        "n": 431,
+        "pct": 1.22
+      },
+      "ironic_or_meme": {
+        "n": 7641,
+        "pct": 21.55
+      }
+    },
+    "standalones_review_tone": {
+      "n": 35456,
+      "mild_work": {
+        "n": 8009,
+        "pct": 22.59
+      },
+      "harsh_work": {
+        "n": 1801,
+        "pct": 5.08
+      },
+      "any_work_critique": {
+        "n": 9810,
+        "pct": 27.67
+      },
+      "people_provocation": {
+        "n": 847,
+        "pct": 2.39
+      },
+      "people_insult": {
+        "n": 327,
+        "pct": 0.92
+      },
+      "people_any": {
+        "n": 1174,
+        "pct": 3.31
+      },
+      "ironic_or_meme": {
+        "n": 2322,
+        "pct": 6.55
+      }
+    },
+    "tests_threads_vs_standalones": {
+      "harsh_work": {
+        "chi2": 1586.61,
+        "dof": 1,
+        "p_value": 0.0,
+        "cramers_v": 0.1496,
+        "n": 70920,
+        "or": 3.001,
+        "ci95": [
+          2.837,
+          3.174
+        ],
+        "rr": 2.724
+      },
+      "ironic_or_meme": {
+        "chi2": 3301.17,
+        "dof": 1,
+        "p_value": 0.0,
+        "cramers_v": 0.2157,
+        "n": 70920,
+        "or": 3.919,
+        "ci95": [
+          3.731,
+          4.116
+        ],
+        "rr": 3.29
+      },
+      "people_any": {
+        "chi2": 351.14,
+        "dof": 1,
+        "p_value": 2.387005554128246e-78,
+        "cramers_v": 0.0704,
+        "n": 70920,
+        "or": 0.359,
+        "ci95": [
+          0.321,
+          0.402
+        ],
+        "rr": 0.367
+      }
+    },
+    "thread_comments_aggressiveness": {
+      "n_threads": 35464,
+      "ad_hominem_any": {
+        "n": 2023,
+        "pct": 5.7
+      },
+      "sarcasm_passive": {
+        "n": 538,
+        "pct": 1.52
+      },
+      "direct_insult": {
+        "n": 1485,
+        "pct": 4.19
+      },
+      "target_review_author": {
+        "n": 1665,
+        "pct": 4.69
+      },
+      "target_other_commenters": {
+        "n": 375,
+        "pct": 1.06
+      },
+      "target_both": {
+        "n": 21,
+        "pct": 0.06
+      },
+      "thread_dynamics": {
+        "AGREEMENT_OR_FRIENDLY": {
+          "n": 32109,
+          "pct": 90.54
+        },
+        "INTERPERSONAL_CONFLICT": {
+          "n": 825,
+          "pct": 2.33
+        },
+        "CIVIL_DEBATE": {
+          "n": 2092,
+          "pct": 5.9
+        },
+        "HOSTILE_TO_WORK_ONLY": {
+          "n": 438,
+          "pct": 1.24
+        }
+      },
+      "total_hostile_comments_count": 3463,
+      "hostile_comments_share_pct": 4.68
+    },
+    "threads_ge2_vs_eq1_test": {
+      "chi2": 244.13,
+      "dof": 1,
+      "p_value": 4.954331338716878e-55,
+      "cramers_v": 0.083,
+      "n": 35464,
+      "or": 2.05,
+      "ci95": [
+        1.871,
+        2.247
+      ],
+      "rr": 1.967
+    }
+  },
+  "h1_rating_and_bait": {
+    "rating_buckets": [
+      {
+        "label": "0.5-1.5",
+        "n": 3775,
+        "ad_hominem_n": 475,
+        "ad_hominem_pct": 12.58,
+        "direct_insult_n": 361,
+        "direct_insult_pct": 9.56,
+        "author_target_pct": 11.1,
+        "harsh_work_pct": 54.01
+      },
+      {
+        "label": "2.0-2.5",
+        "n": 3142,
+        "ad_hominem_n": 296,
+        "ad_hominem_pct": 9.42,
+        "direct_insult_n": 221,
+        "direct_insult_pct": 7.03,
+        "author_target_pct": 8.43,
+        "harsh_work_pct": 24.22
+      },
+      {
+        "label": "3.0-3.5",
+        "n": 6746,
+        "ad_hominem_n": 413,
+        "ad_hominem_pct": 6.12,
+        "direct_insult_n": 301,
+        "direct_insult_pct": 4.46,
+        "author_target_pct": 4.98,
+        "harsh_work_pct": 8.51
+      },
+      {
+        "label": "4.0-4.5",
+        "n": 11324,
+        "ad_hominem_n": 478,
+        "ad_hominem_pct": 4.22,
+        "direct_insult_n": 343,
+        "direct_insult_pct": 3.03,
+        "author_target_pct": 3.25,
+        "harsh_work_pct": 6.35
+      },
+      {
+        "label": "5.0",
+        "n": 8437,
+        "ad_hominem_n": 279,
+        "ad_hominem_pct": 3.31,
+        "direct_insult_n": 200,
+        "direct_insult_pct": 2.37,
+        "author_target_pct": 2.55,
+        "harsh_work_pct": 6.13
+      }
+    ],
+    "rating_chi2": {
+      "chi2": 541.56,
+      "dof": 4,
+      "p_value": 6.840559737394139e-116,
+      "cramers_v": 0.1273,
+      "n": 33424
+    },
+    "rating_spearman": {
+      "rho": -0.114,
+      "p_value": 3.7234855425545674e-97
+    },
+    "rating_or_low_vs_5": {
+      "or": 4.209,
+      "ci95": [
+        3.611,
+        4.906
+      ],
+      "rr": 3.805
+    },
+    "divergence_buckets": [
+      {
+        "label": "Muito Abaixo (<= -2.0)",
+        "n": 2012,
+        "ad_hominem_n": 394,
+        "ad_hominem_pct": 19.58,
+        "direct_insult_n": 320,
+        "direct_insult_pct": 15.9,
+        "author_target_pct": 17.59,
+        "harsh_work_pct": 52.73
+      },
+      {
+        "label": "Abaixo (-2.0 a -0.8]",
+        "n": 5368,
+        "ad_hominem_n": 461,
+        "ad_hominem_pct": 8.59,
+        "direct_insult_n": 322,
+        "direct_insult_pct": 6.0,
+        "author_target_pct": 7.41,
+        "harsh_work_pct": 26.58
+      },
+      {
+        "label": "No Consenso (|Δ| < 0.8)",
+        "n": 20168,
+        "ad_hominem_n": 851,
+        "ad_hominem_pct": 4.22,
+        "direct_insult_n": 616,
+        "direct_insult_pct": 3.05,
+        "author_target_pct": 3.28,
+        "harsh_work_pct": 8.48
+      },
+      {
+        "label": "Acima (>= +0.8)",
+        "n": 5876,
+        "ad_hominem_n": 235,
+        "ad_hominem_pct": 4.0,
+        "direct_insult_n": 168,
+        "direct_insult_pct": 2.86,
+        "author_target_pct": 3.22,
+        "harsh_work_pct": 7.01
+      }
+    ],
+    "divergence_chi2": {
+      "chi2": 901.91,
+      "dof": 3,
+      "p_value": 3.403250941487733e-195,
+      "cramers_v": 0.1643,
+      "n": 33424
+    },
+    "divergence_or_very_low_vs_consensus": {
+      "or": 5.527,
+      "ci95": [
+        4.855,
+        6.293
+      ],
+      "rr": 4.641
+    },
+    "divergence_above_vs_consensus": {
+      "or": 0.946,
+      "ci95": [
+        0.816,
+        1.096
+      ],
+      "rr": 0.948,
+      "chi2": 0.5,
+      "dof": 1,
+      "p_value": 0.48012426666389574,
+      "cramers_v": 0.0044,
+      "n": 26044
+    }
+  },
+  "h2_themes_and_polarization": {
+    "macro_themes": [
+      {
+        "label": "Política, História & Justiça Social",
+        "n": 5431,
+        "ad_hominem_n": 375,
+        "ad_hominem_pct": 6.9,
+        "direct_insult_n": 275,
+        "direct_insult_pct": 5.06,
+        "author_target_pct": 5.34,
+        "harsh_work_pct": 10.0,
+        "theme_key": "POLITICA_HISTORIA_JUSTICA_SOCIAL",
+        "films_count": 67
+      },
+      {
+        "label": "Infância & Juventude (Coming-of-Age)",
+        "n": 1516,
+        "ad_hominem_n": 98,
+        "ad_hominem_pct": 6.46,
+        "direct_insult_n": 69,
+        "direct_insult_pct": 4.55,
+        "author_target_pct": 5.74,
+        "harsh_work_pct": 20.71,
+        "theme_key": "INFANCIA_JUVENTUDE_COMING_OF_AGE",
+        "films_count": 31
+      },
+      {
+        "label": "Música, Cultura, Esporte & Biografias",
+        "n": 1936,
+        "ad_hominem_n": 122,
+        "ad_hominem_pct": 6.3,
+        "direct_insult_n": 96,
+        "direct_insult_pct": 4.96,
+        "author_target_pct": 5.42,
+        "harsh_work_pct": 18.34,
+        "theme_key": "MUSICA_CULTURA_ESPORTE_BIOGRAFIAS",
+        "films_count": 59
+      },
+      {
+        "label": "Crime & Violência Urbana",
+        "n": 7373,
+        "ad_hominem_n": 459,
+        "ad_hominem_pct": 6.23,
+        "direct_insult_n": 348,
+        "direct_insult_pct": 4.72,
+        "author_target_pct": 5.13,
+        "harsh_work_pct": 12.99,
+        "theme_key": "CRIME_VIOLENCIA_URBANA",
+        "films_count": 106
+      },
+      {
+        "label": "Comédia, Costumes & Sátira",
+        "n": 5116,
+        "ad_hominem_n": 306,
+        "ad_hominem_pct": 5.98,
+        "direct_insult_n": 222,
+        "direct_insult_pct": 4.34,
+        "author_target_pct": 4.91,
+        "harsh_work_pct": 17.51,
+        "theme_key": "COMEDIA_COSTUMES_SATIRA_HUMOR",
+        "films_count": 90
+      },
+      {
+        "label": "Romance, Sexualidade & LGBTQIA+",
+        "n": 2658,
+        "ad_hominem_n": 142,
+        "ad_hominem_pct": 5.34,
+        "direct_insult_n": 110,
+        "direct_insult_pct": 4.14,
+        "author_target_pct": 4.14,
+        "harsh_work_pct": 16.67,
+        "theme_key": "ROMANCE_SEXUALIDADE_LGBTQIA",
+        "films_count": 76
+      },
+      {
+        "label": "Natureza & Brasil Regional",
+        "n": 908,
+        "ad_hominem_n": 48,
+        "ad_hominem_pct": 5.29,
+        "direct_insult_n": 37,
+        "direct_insult_pct": 4.07,
+        "author_target_pct": 4.41,
+        "harsh_work_pct": 10.13,
+        "theme_key": "NATUREZA_MEIO_AMBIENTE_BRASIL_REGIONAL",
+        "films_count": 24
+      },
+      {
+        "label": "Drama Familiar & Cotidiano",
+        "n": 6939,
+        "ad_hominem_n": 343,
+        "ad_hominem_pct": 4.94,
+        "direct_insult_n": 231,
+        "direct_insult_pct": 3.33,
+        "author_target_pct": 4.32,
+        "harsh_work_pct": 13.37,
+        "theme_key": "DRAMA_FAMILIAR_AFETOS_COTIDIANO",
+        "films_count": 145
+      },
+      {
+        "label": "Religião, Espiritualidade & Folclore",
+        "n": 293,
+        "ad_hominem_n": 12,
+        "ad_hominem_pct": 4.1,
+        "direct_insult_n": 11,
+        "direct_insult_pct": 3.75,
+        "author_target_pct": 3.07,
+        "harsh_work_pct": 15.02,
+        "theme_key": "RELIGIAO_ESPIRITUALIDADE_FOLCLORE",
+        "films_count": 14
+      },
+      {
+        "label": "Terror, Suspense & Fantástico",
+        "n": 3294,
+        "ad_hominem_n": 118,
+        "ad_hominem_pct": 3.58,
+        "direct_insult_n": 86,
+        "direct_insult_pct": 2.61,
+        "author_target_pct": 2.88,
+        "harsh_work_pct": 10.14,
+        "theme_key": "TERROR_SUSPENSE_FANTASTICO_SCIFI",
+        "films_count": 48
+      }
+    ],
+    "macro_themes_chi2": {
+      "chi2": 59.32,
+      "dof": 9,
+      "p_value": 1.81351155988748e-09,
+      "cramers_v": 0.0409,
+      "n": 35464
+    },
+    "politics_any_vs_none": {
+      "politics_any_n": 17230,
+      "politics_any_ad_hom_pct": 6.04,
+      "politics_none_n": 18234,
+      "politics_none_ad_hom_pct": 5.39,
+      "chi2": 6.73,
+      "dof": 1,
+      "p_value": 0.009473017175653296,
+      "cramers_v": 0.0138,
+      "n": 35464,
+      "or": 1.127,
+      "ci95": [
+        1.031,
+        1.233
+      ],
+      "rr": 1.12
+    },
+    "webmedia_profiles": [
+      {
+        "label": "Highly-Rated",
+        "n": 13723,
+        "ad_hominem_n": 649,
+        "ad_hominem_pct": 4.73,
+        "direct_insult_n": 470,
+        "direct_insult_pct": 3.42,
+        "author_target_pct": 3.93,
+        "harsh_work_pct": 10.78
+      },
+      {
+        "label": "Well-Distributed",
+        "n": 5499,
+        "ad_hominem_n": 307,
+        "ad_hominem_pct": 5.58,
+        "direct_insult_n": 232,
+        "direct_insult_pct": 4.22,
+        "author_target_pct": 4.46,
+        "harsh_work_pct": 17.89
+      },
+      {
+        "label": "Tepid/Balanced",
+        "n": 3824,
+        "ad_hominem_n": 261,
+        "ad_hominem_pct": 6.83,
+        "direct_insult_n": 173,
+        "direct_insult_pct": 4.52,
+        "author_target_pct": 5.73,
+        "harsh_work_pct": 35.54
+      },
+      {
+        "label": "Polarizing",
+        "n": 12418,
+        "ad_hominem_n": 806,
+        "ad_hominem_pct": 6.49,
+        "direct_insult_n": 610,
+        "direct_insult_pct": 4.91,
+        "author_target_pct": 5.32,
+        "harsh_work_pct": 8.74
+      }
+    ],
+    "webmedia_profiles_chi2": {
+      "chi2": 47.61,
+      "dof": 3,
+      "p_value": 2.5770534710433107e-10,
+      "cramers_v": 0.0366,
+      "n": 35464
+    },
+    "polarizing_vs_highly_rated_or": {
+      "or": 1.398,
+      "ci95": [
+        1.257,
+        1.555
+      ],
+      "rr": 1.372
+    },
+    "rating_stddev_quartiles": [
+      {
+        "label": "Q1 (<= 0.69)",
+        "n": 8904,
+        "ad_hominem_n": 599,
+        "ad_hominem_pct": 6.73,
+        "direct_insult_n": 458,
+        "direct_insult_pct": 5.14,
+        "author_target_pct": 5.46,
+        "harsh_work_pct": 8.67
+      },
+      {
+        "label": "Q2 (0.69-0.82]",
+        "n": 8922,
+        "ad_hominem_n": 424,
+        "ad_hominem_pct": 4.75,
+        "direct_insult_n": 313,
+        "direct_insult_pct": 3.51,
+        "author_target_pct": 4.0,
+        "harsh_work_pct": 9.87
+      },
+      {
+        "label": "Q3 (0.82-0.93]",
+        "n": 8816,
+        "ad_hominem_n": 431,
+        "ad_hominem_pct": 4.89,
+        "direct_insult_n": 312,
+        "direct_insult_pct": 3.54,
+        "author_target_pct": 3.95,
+        "harsh_work_pct": 11.22
+      },
+      {
+        "label": "Q4 (> 0.93)",
+        "n": 8822,
+        "ad_hominem_n": 569,
+        "ad_hominem_pct": 6.45,
+        "direct_insult_n": 402,
+        "direct_insult_pct": 4.56,
+        "author_target_pct": 5.37,
+        "harsh_work_pct": 25.67
+      }
+    ],
+    "rating_stddev_chi2": {
+      "chi2": 52.37,
+      "dof": 3,
+      "p_value": 2.497365011506533e-11,
+      "cramers_v": 0.0384,
+      "n": 35464
+    }
+  },
+  "h3_language_and_nationalism": {
+    "language_groups": [
+      {
+        "label": "Monolíngue PT → PT",
+        "n": 20854,
+        "ad_hominem_n": 1053,
+        "ad_hominem_pct": 5.05,
+        "direct_insult_n": 746,
+        "direct_insult_pct": 3.58,
+        "author_target_pct": 4.3,
+        "harsh_work_pct": 15.12
+      },
+      {
+        "label": "Monolíngue EN → EN",
+        "n": 5024,
+        "ad_hominem_n": 202,
+        "ad_hominem_pct": 4.02,
+        "direct_insult_n": 137,
+        "direct_insult_pct": 2.73,
+        "author_target_pct": 3.34,
+        "harsh_work_pct": 8.68
+      },
+      {
+        "label": "Cruzado PT → EN/Outros",
+        "n": 4665,
+        "ad_hominem_n": 360,
+        "ad_hominem_pct": 7.72,
+        "direct_insult_n": 283,
+        "direct_insult_pct": 6.07,
+        "author_target_pct": 5.79,
+        "harsh_work_pct": 14.56
+      },
+      {
+        "label": "Choque EN → PT/Outros",
+        "n": 2161,
+        "ad_hominem_n": 228,
+        "ad_hominem_pct": 10.55,
+        "direct_insult_n": 181,
+        "direct_insult_pct": 8.38,
+        "author_target_pct": 8.79,
+        "harsh_work_pct": 14.21
+      },
+      {
+        "label": "Choque Estrito EN → PT",
+        "n": 1047,
+        "ad_hominem_n": 152,
+        "ad_hominem_pct": 14.52,
+        "direct_insult_n": 120,
+        "direct_insult_pct": 11.46,
+        "author_target_pct": 12.03,
+        "harsh_work_pct": 15.09
+      }
+    ],
+    "language_chi2_4groups": {
+      "chi2": 174.29,
+      "dof": 3,
+      "p_value": 1.5081553962349147e-37,
+      "cramers_v": 0.073,
+      "n": 32704
+    },
+    "defensive_nationalism_2d": [
+      {
+        "group": "EN → EN",
+        "low_rating_n": 965,
+        "low_rating_ad_hom_n": 86,
+        "low_rating_ad_hom_pct": 8.91,
+        "low_rating_direct_pct": 6.01,
+        "high_rating_n": 3261,
+        "high_rating_ad_hom_n": 83,
+        "high_rating_ad_hom_pct": 2.55
+      },
+      {
+        "group": "PT → PT",
+        "low_rating_n": 4125,
+        "low_rating_ad_hom_n": 361,
+        "low_rating_ad_hom_pct": 8.75,
+        "low_rating_direct_pct": 6.25,
+        "high_rating_n": 13829,
+        "high_rating_ad_hom_n": 529,
+        "high_rating_ad_hom_pct": 3.83
+      },
+      {
+        "group": "EN → PT/Cross",
+        "low_rating_n": 464,
+        "low_rating_ad_hom_n": 129,
+        "low_rating_ad_hom_pct": 27.8,
+        "low_rating_direct_pct": 23.06,
+        "high_rating_n": 1382,
+        "high_rating_ad_hom_n": 70,
+        "high_rating_ad_hom_pct": 5.07
+      },
+      {
+        "group": "EN → PT (Estrito)",
+        "low_rating_n": 252,
+        "low_rating_ad_hom_n": 93,
+        "low_rating_ad_hom_pct": 36.9,
+        "low_rating_direct_pct": 30.95,
+        "high_rating_n": 647,
+        "high_rating_ad_hom_n": 40,
+        "high_rating_ad_hom_pct": 6.18
+      }
+    ],
+    "test_en_cross_low_vs_pt_low": {
+      "chi2": 156.71,
+      "dof": 1,
+      "p_value": 5.9166591824145606e-36,
+      "cramers_v": 0.1848,
+      "n": 4589,
+      "or": 4.015,
+      "ci95": [
+        3.19,
+        5.053
+      ],
+      "rr": 3.177
+    },
+    "test_en_pt_strict_low_vs_pt_low": {
+      "chi2": 199.46,
+      "dof": 1,
+      "p_value": 2.7343299024937773e-45,
+      "cramers_v": 0.2135,
+      "n": 4377,
+      "or": 6.099,
+      "ci95": [
+        4.62,
+        8.051
+      ],
+      "rr": 4.217
+    }
+  },
+  "h4_contagion_and_buffers": {
+    "work_tone_groups": [
+      {
+        "label": "Elogio / Neutro (NONE)",
+        "n": 21868,
+        "ad_hominem_n": 886,
+        "ad_hominem_pct": 4.05,
+        "direct_insult_n": 638,
+        "direct_insult_pct": 2.92,
+        "author_target_pct": 3.19,
+        "harsh_work_pct": 0.0
+      },
+      {
+        "label": "Crítica Construtiva (MILD)",
+        "n": 8689,
+        "ad_hominem_n": 555,
+        "ad_hominem_pct": 6.39,
+        "direct_insult_n": 423,
+        "direct_insult_pct": 4.87,
+        "author_target_pct": 5.46,
+        "harsh_work_pct": 0.0
+      },
+      {
+        "label": "Ataque Hostil à Obra (HARSH)",
+        "n": 4907,
+        "ad_hominem_n": 582,
+        "ad_hominem_pct": 11.86,
+        "direct_insult_n": 424,
+        "direct_insult_pct": 8.64,
+        "author_target_pct": 10.07,
+        "harsh_work_pct": 100.0
+      }
+    ],
+    "work_tone_chi2": {
+      "chi2": 464.33,
+      "dof": 2,
+      "p_value": 1.48586442623117e-101,
+      "cramers_v": 0.1144,
+      "n": 35464
+    },
+    "harsh_vs_mild_or": {
+      "or": 1.972,
+      "ci95": [
+        1.746,
+        2.228
+      ],
+      "rr": 1.857
+    },
+    "review_attacks_people_groups": [
+      {
+        "label": "Review Provoca Audiência",
+        "n": 195,
+        "ad_hominem_n": 1,
+        "ad_hominem_pct": 0.51,
+        "direct_insult_n": 1,
+        "direct_insult_pct": 0.51,
+        "author_target_pct": 0.51,
+        "harsh_work_pct": 0.51
+      },
+      {
+        "label": "Review Insulta Audiência",
+        "n": 236,
+        "ad_hominem_n": 43,
+        "ad_hominem_pct": 18.22,
+        "direct_insult_n": 41,
+        "direct_insult_pct": 17.37,
+        "author_target_pct": 12.29,
+        "harsh_work_pct": 6.78
+      }
+    ],
+    "irony_groups": [
+      {
+        "label": "Review Séria (False)",
+        "n": 27823,
+        "ad_hominem_n": 1795,
+        "ad_hominem_pct": 6.45,
+        "direct_insult_n": 1332,
+        "direct_insult_pct": 4.79,
+        "author_target_pct": 5.3,
+        "harsh_work_pct": 14.69
+      },
+      {
+        "label": "Com Ironia / Meme (True)",
+        "n": 7641,
+        "ad_hominem_n": 228,
+        "ad_hominem_pct": 2.98,
+        "direct_insult_n": 153,
+        "direct_insult_pct": 2.0,
+        "author_target_pct": 2.49,
+        "harsh_work_pct": 10.74
+      }
+    ],
+    "irony_chi2": {
+      "chi2": 133.36,
+      "dof": 1,
+      "p_value": 7.534832156754709e-31,
+      "cramers_v": 0.0613,
+      "n": 35464
+    },
+    "irony_or": {
+      "or": 0.446,
+      "ci95": [
+        0.388,
+        0.513
+      ],
+      "rr": 0.463
+    },
+    "length_groups": [
+      {
+        "label": "Curta (< 25 palavras)",
+        "n": 17708,
+        "ad_hominem_n": 1133,
+        "ad_hominem_pct": 6.4,
+        "direct_insult_n": 822,
+        "direct_insult_pct": 4.64,
+        "author_target_pct": 5.3,
+        "harsh_work_pct": 17.72
+      },
+      {
+        "label": "Média (25–99 palavras)",
+        "n": 9540,
+        "ad_hominem_n": 586,
+        "ad_hominem_pct": 6.14,
+        "direct_insult_n": 428,
+        "direct_insult_pct": 4.49,
+        "author_target_pct": 5.08,
+        "harsh_work_pct": 11.44
+      },
+      {
+        "label": "Longa (>= 100 palavras)",
+        "n": 8216,
+        "ad_hominem_n": 304,
+        "ad_hominem_pct": 3.7,
+        "direct_insult_n": 235,
+        "direct_insult_pct": 2.86,
+        "author_target_pct": 2.95,
+        "harsh_work_pct": 8.26
+      }
+    ],
+    "length_chi2": {
+      "chi2": 80.61,
+      "dof": 2,
+      "p_value": 3.1258633579012997e-18,
+      "cramers_v": 0.0477,
+      "n": 35464
+    },
+    "length_long_vs_short_or": {
+      "or": 0.562,
+      "ci95": [
+        0.494,
+        0.64
+      ],
+      "rr": 0.578
+    }
+  },
+  "popularity_and_engagement": {
+    "popularity_buckets": [
+      {
+        "label": "Nicho (< 2k views)",
+        "n": 1375,
+        "ad_hominem_n": 57,
+        "ad_hominem_pct": 4.15,
+        "direct_insult_n": 43,
+        "direct_insult_pct": 3.13,
+        "author_target_pct": 3.13,
+        "harsh_work_pct": 16.51
+      },
+      {
+        "label": "Médio (2k–10k views)",
+        "n": 8322,
+        "ad_hominem_n": 422,
+        "ad_hominem_pct": 5.07,
+        "direct_insult_n": 299,
+        "direct_insult_pct": 3.59,
+        "author_target_pct": 4.12,
+        "harsh_work_pct": 18.12
+      },
+      {
+        "label": "Popular (10k–50k views)",
+        "n": 15389,
+        "ad_hominem_n": 814,
+        "ad_hominem_pct": 5.29,
+        "direct_insult_n": 585,
+        "direct_insult_pct": 3.8,
+        "author_target_pct": 4.43,
+        "harsh_work_pct": 13.54
+      },
+      {
+        "label": "Mainstream (>= 50k views)",
+        "n": 10378,
+        "ad_hominem_n": 730,
+        "ad_hominem_pct": 7.03,
+        "direct_insult_n": 558,
+        "direct_insult_pct": 5.38,
+        "author_target_pct": 5.75,
+        "harsh_work_pct": 10.48
+      }
+    ],
+    "popularity_chi2": {
+      "chi2": 51.46,
+      "dof": 3,
+      "p_value": 3.903241173037002e-11,
+      "cramers_v": 0.0381,
+      "n": 35464
+    },
+    "mainstream_vs_niche_or": {
+      "or": 1.75,
+      "ci95": [
+        1.328,
+        2.305
+      ],
+      "rr": 1.697
+    },
+    "engagement_groups": {
+      "none": {
+        "n": 33441,
+        "likes_mean": 27.01,
+        "likes_median": 3.0,
+        "likes_iqr": [
+          1.0,
+          10.0
+        ],
+        "comments_mean": 1.99,
+        "comments_median": 1.0,
+        "comments_iqr": [
+          1.0,
+          2.0
+        ]
+      },
+      "sarcasm_passive": {
+        "n": 538,
+        "likes_mean": 15.51,
+        "likes_median": 1.0,
+        "likes_iqr": [
+          0.0,
+          5.0
+        ],
+        "comments_mean": 3.29,
+        "comments_median": 2.0,
+        "comments_iqr": [
+          1.0,
+          4.0
+        ]
+      },
+      "direct_insult": {
+        "n": 1485,
+        "likes_mean": 25.29,
+        "likes_median": 1.0,
+        "likes_iqr": [
+          0.0,
+          5.0
+        ],
+        "comments_mean": 3.8,
+        "comments_median": 2.0,
+        "comments_iqr": [
+          1.0,
+          3.0
+        ]
+      },
+      "any_ad_hominem": {
+        "n": 2023,
+        "likes_mean": 22.69,
+        "likes_median": 1.0,
+        "likes_iqr": [
+          0.0,
+          5.0
+        ],
+        "comments_mean": 3.66,
+        "comments_median": 2.0,
+        "comments_iqr": [
+          1.0,
+          3.0
+        ]
+      }
+    },
+    "mann_whitney_direct_vs_none_likes": {
+      "u": 19950851.0,
+      "p_value": 2.373989035999447e-38
+    },
+    "mann_whitney_direct_vs_none_comments": {
+      "u": 29548667.5,
+      "p_value": 6.186261108479373e-44
+    },
+    "mann_whitney_any_vs_none_comments": {
+      "u": 41755206.5,
+      "p_value": 2.307602397312609e-87
+    }
+  },
+  "user_profile_serial_haters": {
+    "all_threads_commenters": {
+      "unique_users": 27044,
+      "total_participations": 49792,
+      "single_occurrence_users": 19680,
+      "single_occurrence_pct": 72.77,
+      "ge2_users": 7364,
+      "ge2_pct": 27.23,
+      "ge3_users": 3492,
+      "ge3_pct": 12.91,
+      "ge5_users": 1470,
+      "ge5_pct": 5.44,
+      "max_threads_single_user": 522,
+      "top1_pct_share": 14.98,
+      "top5_pct_share": 30.24,
+      "gini": 0.4002
+    },
+    "ad_hominem_threads_commenters": {
+      "unique_users": 3396,
+      "total_participations": 3983,
+      "single_occurrence_users": 3011,
+      "single_occurrence_pct": 88.66,
+      "ge2_users": 385,
+      "ge2_pct": 11.34,
+      "ge3_users": 110,
+      "ge3_pct": 3.24,
+      "ge5_users": 23,
+      "ge5_pct": 0.68,
+      "max_threads_single_user": 14,
+      "top1_pct_share": 4.57,
+      "top5_pct_share": 13.61,
+      "gini": 0.1353
+    },
+    "direct_insult_threads_commenters": {
+      "unique_users": 2671,
+      "total_participations": 3085,
+      "single_occurrence_users": 2396,
+      "single_occurrence_pct": 89.7,
+      "ge2_users": 275,
+      "ge2_pct": 10.3,
+      "ge3_users": 82,
+      "ge3_pct": 3.07,
+      "ge5_users": 13,
+      "ge5_pct": 0.49,
+      "max_threads_single_user": 13,
+      "top1_pct_share": 4.47,
+      "top5_pct_share": 13.19,
+      "gini": 0.1241
+    },
+    "targeted_review_authors": {
+      "unique_users": 1903,
+      "total_participations": 2023,
+      "single_occurrence_users": 1815,
+      "single_occurrence_pct": 95.38,
+      "ge2_users": 88,
+      "ge2_pct": 4.62,
+      "ge3_users": 18,
+      "ge3_pct": 0.95,
+      "ge5_users": 3,
+      "ge5_pct": 0.16,
+      "max_threads_single_user": 9,
+      "top1_pct_share": 3.46,
+      "top5_pct_share": 10.63,
+      "gini": 0.0572
+    }
+  },
+  "multivariate_logistic_regression": {
+    "converged": true,
+    "n": 33424,
+    "events": 1941,
+    "event_rate_pct": 5.81,
+    "mcfadden_r2": 0.1024,
+    "auc_roc": 0.7288,
+    "coefficients": [
+      {
+        "feature": "Intercept",
+        "beta": -4.7343,
+        "se": 0.1778,
+        "z": -26.62,
+        "p_value": 0.0,
+        "odds_ratio": 0.009,
+        "ci95": [
+          0.006,
+          0.012
+        ]
+      },
+      {
+        "feature": "Divergência Muito Abaixo (Δ ≤ -2,0★)",
+        "beta": 1.2044,
+        "se": 0.0762,
+        "z": 15.81,
+        "p_value": 0.0,
+        "odds_ratio": 3.335,
+        "ci95": [
+          2.872,
+          3.872
+        ]
+      },
+      {
+        "feature": "Divergência Abaixo (-2,0 < Δ ≤ -0,8★)",
+        "beta": 0.573,
+        "se": 0.0633,
+        "z": 9.05,
+        "p_value": 0.0,
+        "odds_ratio": 1.774,
+        "ci95": [
+          1.567,
+          2.008
+        ]
+      },
+      {
+        "feature": "Ataque Hostil à Obra (HARSH)",
+        "beta": 0.6675,
+        "se": 0.0697,
+        "z": 9.57,
+        "p_value": 0.0,
+        "odds_ratio": 1.949,
+        "ci95": [
+          1.7,
+          2.235
+        ]
+      },
+      {
+        "feature": "Crítica Construtiva à Obra (MILD)",
+        "beta": 0.3796,
+        "se": 0.0642,
+        "z": 5.91,
+        "p_value": 3.421682048809771e-09,
+        "odds_ratio": 1.462,
+        "ci95": [
+          1.289,
+          1.658
+        ]
+      },
+      {
+        "feature": "Review Provoca/Insulta Público",
+        "beta": 1.0218,
+        "se": 0.174,
+        "z": 5.87,
+        "p_value": 4.2790033738526745e-09,
+        "odds_ratio": 2.778,
+        "ci95": [
+          1.975,
+          3.907
+        ]
+      },
+      {
+        "feature": "Review com Ironia/Meme",
+        "beta": -0.7463,
+        "se": 0.0765,
+        "z": -9.76,
+        "p_value": 0.0,
+        "odds_ratio": 0.474,
+        "ci95": [
+          0.408,
+          0.551
+        ]
+      },
+      {
+        "feature": "Crítica Longa (≥ 100 palavras)",
+        "beta": -1.1005,
+        "se": 0.0721,
+        "z": -15.27,
+        "p_value": 0.0,
+        "odds_ratio": 0.333,
+        "ci95": [
+          0.289,
+          0.383
+        ]
+      },
+      {
+        "feature": "Choque Idiomático (EN → PT/Cross)",
+        "beta": 0.2894,
+        "se": 0.084,
+        "z": 3.45,
+        "p_value": 0.0005703938089931526,
+        "odds_ratio": 1.336,
+        "ci95": [
+          1.133,
+          1.575
+        ]
+      },
+      {
+        "feature": "Perfil K-Means Polarizing",
+        "beta": 0.0154,
+        "se": 0.0683,
+        "z": 0.23,
+        "p_value": 0.821739027424611,
+        "odds_ratio": 1.016,
+        "ci95": [
+          0.888,
+          1.161
+        ]
+      },
+      {
+        "feature": "Macro-Tema Política/História",
+        "beta": 0.0579,
+        "se": 0.0701,
+        "z": 0.83,
+        "p_value": 0.4091138732216706,
+        "odds_ratio": 1.06,
+        "ci95": [
+          0.924,
+          1.216
+        ]
+      },
+      {
+        "feature": "Popularidade (log10 Views)",
+        "beta": 0.1678,
+        "se": 0.0401,
+        "z": 4.19,
+        "p_value": 2.8239784510386556e-05,
+        "odds_ratio": 1.183,
+        "ci95": [
+          1.093,
+          1.279
+        ]
+      },
+      {
+        "feature": "Controle: Exposição (ln(1 + Comentários))",
+        "beta": 0.9194,
+        "se": 0.0445,
+        "z": 20.65,
+        "p_value": 0.0,
+        "odds_ratio": 2.508,
+        "ci95": [
+          2.298,
+          2.736
+        ]
+      }
+    ]
+  },
+  "pilot_multimodel_agreement": {
+    "n_total": 20,
+    "n_threads": 10,
+    "review_attack_on_work_3class": {
+      "n": 20,
+      "agreement_pct": 85.0,
+      "cohen_kappa": 0.7665
+    },
+    "review_attack_on_work_binary": {
+      "n": 20,
+      "agreement_pct": 85.0,
+      "cohen_kappa": 0.5714
+    },
+    "review_is_ironic_or_meme": {
+      "n": 20,
+      "agreement_pct": 95.0,
+      "cohen_kappa": 0.7727
+    },
+    "comment_ad_hominem_3class": {
+      "n": 10,
+      "agreement_pct": 60.0,
+      "cohen_kappa": 0.2453
+    },
+    "comment_ad_hominem_binary": {
+      "n": 10,
+      "agreement_pct": 70.0,
+      "cohen_kappa": 0.3478
+    }
+  },
+  "top_films": {
+    "by_rate_min50_threads": [
+      {
+        "slug": "meninas-nao-choram",
+        "name": "Meninas Não Choram",
+        "year": 2024,
+        "profile": "Highly-Rated",
+        "theme": "Drama Familiar & Cotidiano",
+        "threads": 62,
+        "ad_hominem_n": 11,
+        "ad_hominem_pct": 17.74,
+        "direct_insult_pct": 12.9,
+        "views": 13696
+      },
+      {
+        "slug": "neymar-the-perfect-chaos",
+        "name": "Neymar: O Caos Perfeito",
+        "year": 2022,
+        "profile": "Well-Distributed",
+        "theme": "Música, Cultura, Esporte & Biografias",
+        "threads": 58,
+        "ad_hominem_n": 9,
+        "ad_hominem_pct": 15.52,
+        "direct_insult_pct": 13.79,
+        "views": 9418
+      },
+      {
+        "slug": "silvio-2024",
+        "name": "Silvio",
+        "year": 2024,
+        "profile": "Tepid/Balanced",
+        "theme": "Crime & Violência Urbana",
+        "threads": 148,
+        "ad_hominem_n": 18,
+        "ad_hominem_pct": 12.16,
+        "direct_insult_pct": 6.76,
+        "views": 4875
+      },
+      {
+        "slug": "confessions-of-a-brazilian-call-girl-2011",
+        "name": "Bruna Surfistinha",
+        "year": 2011,
+        "profile": "Well-Distributed",
+        "theme": "Romance, Sexualidade & LGBTQIA+",
+        "threads": 73,
+        "ad_hominem_n": 8,
+        "ad_hominem_pct": 10.96,
+        "direct_insult_pct": 10.96,
+        "views": 27820
+      },
+      {
+        "slug": "morando-com-o-crush",
+        "name": "Morando com o Crush",
+        "year": 2024,
+        "profile": "Tepid/Balanced",
+        "theme": "Drama Familiar & Cotidiano",
+        "threads": 64,
+        "ad_hominem_n": 7,
+        "ad_hominem_pct": 10.94,
+        "direct_insult_pct": 4.69,
+        "views": 4268
+      },
+      {
+        "slug": "whats-up-balloon-to-the-rescue-2009",
+        "name": "Voando Em Busca de Aventuras!",
+        "year": 2009,
+        "profile": "Tepid/Balanced",
+        "theme": "Infância & Juventude (Coming-of-Age)",
+        "threads": 92,
+        "ad_hominem_n": 10,
+        "ad_hominem_pct": 10.87,
+        "direct_insult_pct": 7.61,
+        "views": 4181
+      },
+      {
+        "slug": "two-irenes",
+        "name": "As Duas Irenes",
+        "year": 2017,
+        "profile": "Well-Distributed",
+        "theme": "Drama Familiar & Cotidiano",
+        "threads": 57,
+        "ad_hominem_n": 6,
+        "ad_hominem_pct": 10.53,
+        "direct_insult_pct": 7.02,
+        "views": 9565
+      },
+      {
+        "slug": "elite-squad-the-enemy-within",
+        "name": "Tropa de Elite 2",
+        "year": 2010,
+        "profile": "Highly-Rated",
+        "theme": "Crime & Violência Urbana",
+        "threads": 156,
+        "ad_hominem_n": 16,
+        "ad_hominem_pct": 10.26,
+        "direct_insult_pct": 7.05,
+        "views": 95730
+      },
+      {
+        "slug": "a-dogs-will",
+        "name": "O Auto da Compadecida",
+        "year": 2000,
+        "profile": "Polarizing",
+        "theme": "Comédia, Costumes & Sátira",
+        "threads": 406,
+        "ad_hominem_n": 41,
+        "ad_hominem_pct": 10.1,
+        "direct_insult_pct": 9.11,
+        "views": 141959
+      },
+      {
+        "slug": "davi-a-common-guy-from-bahia",
+        "name": "Davi: Um Cara Comum da Bahia",
+        "year": 2024,
+        "profile": "Polarizing",
+        "theme": "Música, Cultura, Esporte & Biografias",
+        "threads": 161,
+        "ad_hominem_n": 16,
+        "ad_hominem_pct": 9.94,
+        "direct_insult_pct": 6.21,
+        "views": 2847
+      },
+      {
+        "slug": "monica-and-friends-bonds",
+        "name": "Turma da Mônica: Laços",
+        "year": 2019,
+        "profile": "Highly-Rated",
+        "theme": "Infância & Juventude (Coming-of-Age)",
+        "threads": 71,
+        "ad_hominem_n": 7,
+        "ad_hominem_pct": 9.86,
+        "direct_insult_pct": 8.45,
+        "views": 27832
+      },
+      {
+        "slug": "monica-and-friends-lessons",
+        "name": "Turma da Mônica: Lições",
+        "year": 2021,
+        "profile": "Polarizing",
+        "theme": "Infância & Juventude (Coming-of-Age)",
+        "threads": 126,
+        "ad_hominem_n": 12,
+        "ad_hominem_pct": 9.52,
+        "direct_insult_pct": 7.94,
+        "views": 22346
+      }
+    ],
+    "by_volume": [
+      {
+        "slug": "im-still-here-2024",
+        "name": "Ainda Estou Aqui",
+        "year": 2024,
+        "profile": "Polarizing",
+        "theme": "Política, História & Justiça Social",
+        "threads": 2708,
+        "ad_hominem_n": 229,
+        "ad_hominem_pct": 8.46,
+        "direct_insult_pct": 6.28,
+        "views": 594746
+      },
+      {
+        "slug": "city-of-god",
+        "name": "Cidade de Deus",
+        "year": 2002,
+        "profile": "Polarizing",
+        "theme": "Crime & Violência Urbana",
+        "threads": 2084,
+        "ad_hominem_n": 151,
+        "ad_hominem_pct": 7.25,
+        "direct_insult_pct": 5.66,
+        "views": 1031915
+      },
+      {
+        "slug": "central-station",
+        "name": "Central do Brasil",
+        "year": 1998,
+        "profile": "Polarizing",
+        "theme": "Drama Familiar & Cotidiano",
+        "threads": 846,
+        "ad_hominem_n": 53,
+        "ad_hominem_pct": 6.26,
+        "direct_insult_pct": 4.26,
+        "views": 190361
+      },
+      {
+        "slug": "ratatoing",
+        "name": "Ratatoing",
+        "year": 2007,
+        "profile": "Tepid/Balanced",
+        "theme": "Comédia, Costumes & Sátira",
+        "threads": 749,
+        "ad_hominem_n": 46,
+        "ad_hominem_pct": 6.14,
+        "direct_insult_pct": 4.27,
+        "views": 25795
+      },
+      {
+        "slug": "elite-squad",
+        "name": "Tropa de Elite",
+        "year": 2007,
+        "profile": "Polarizing",
+        "theme": "Crime & Violência Urbana",
+        "threads": 520,
+        "ad_hominem_n": 44,
+        "ad_hominem_pct": 8.46,
+        "direct_insult_pct": 6.92,
+        "views": 168249
+      },
+      {
+        "slug": "bacurau",
+        "name": "Bacurau",
+        "year": 2019,
+        "profile": "Highly-Rated",
+        "theme": "Terror, Suspense & Fantástico",
+        "threads": 926,
+        "ad_hominem_n": 43,
+        "ad_hominem_pct": 4.64,
+        "direct_insult_pct": 3.67,
+        "views": 181919
+      },
+      {
+        "slug": "a-dogs-will",
+        "name": "O Auto da Compadecida",
+        "year": 2000,
+        "profile": "Polarizing",
+        "theme": "Comédia, Costumes & Sátira",
+        "threads": 406,
+        "ad_hominem_n": 41,
+        "ad_hominem_pct": 10.1,
+        "direct_insult_pct": 9.11,
+        "views": 141959
+      },
+      {
+        "slug": "the-way-he-looks",
+        "name": "Hoje Eu Quero Voltar Sozinho",
+        "year": 2014,
+        "profile": "Highly-Rated",
+        "theme": "Romance, Sexualidade & LGBTQIA+",
+        "threads": 348,
+        "ad_hominem_n": 23,
+        "ad_hominem_pct": 6.61,
+        "direct_insult_pct": 5.17,
+        "views": 135004
+      },
+      {
+        "slug": "estomago-a-gastronomic-story",
+        "name": "Estômago",
+        "year": 2007,
+        "profile": "Highly-Rated",
+        "theme": "Drama Familiar & Cotidiano",
+        "threads": 367,
+        "ad_hominem_n": 22,
+        "ad_hominem_pct": 5.99,
+        "direct_insult_pct": 4.36,
+        "views": 79079
+      },
+      {
+        "slug": "chico-bento-e-a-goiabeira-maraviosa",
+        "name": "Chico Bento e a Goiabeira Maraviosa",
+        "year": 2024,
+        "profile": "Polarizing",
+        "theme": "Infância & Juventude (Coming-of-Age)",
+        "threads": 287,
+        "ad_hominem_n": 20,
+        "ad_hominem_pct": 6.97,
+        "direct_insult_pct": 5.57,
+        "views": 25608
+      },
+      {
+        "slug": "the-rogues-trial",
+        "name": "O Auto da Compadecida 2",
+        "year": 2024,
+        "profile": "Well-Distributed",
+        "theme": "Comédia, Costumes & Sátira",
+        "threads": 350,
+        "ad_hominem_n": 20,
+        "ad_hominem_pct": 5.71,
+        "direct_insult_pct": 4.57,
+        "views": 53754
+      },
+      {
+        "slug": "bingo-the-king-of-the-mornings",
+        "name": "Bingo: O Rei das Manhãs",
+        "year": 2017,
+        "profile": "Highly-Rated",
+        "theme": "Comédia, Costumes & Sátira",
+        "threads": 360,
+        "ad_hominem_n": 20,
+        "ad_hominem_pct": 5.56,
+        "direct_insult_pct": 3.89,
+        "views": 62413
+      }
+    ]
+  }
+}

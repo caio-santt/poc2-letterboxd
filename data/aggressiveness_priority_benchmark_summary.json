@@ -1,0 +1,8 @@
+[
+  {
+    "model": "mistral-small:22b",
+    "warmup_sec": 5.91,
+    "batch_sec": 106986.15,
+    "rate_ips": 0.664
+  }
+]

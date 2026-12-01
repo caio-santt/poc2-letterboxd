@@ -1,0 +1,18 @@
+[
+  {
+    "model": "mistral-small:22b",
+    "warmup_sec": 6.79,
+    "batch_sec": 38.18,
+    "rate_ips": 0.498,
+    "est_35k_hours": 19.88,
+    "est_71k_hours": 39.67
+  },
+  {
+    "model": "olmo-3.1:32b-instruct",
+    "warmup_sec": 8.39,
+    "batch_sec": 55.15,
+    "rate_ips": 0.345,
+    "est_35k_hours": 28.72,
+    "est_71k_hours": 57.31
+  }
+]
