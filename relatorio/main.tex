@@ -65,7 +65,7 @@ meira@dcc.ufmg.br}
 
 % ================== RESUMO (PT) ==================
 \begin{abstract}
-A hostilidade online tem sido amplamente investigada em redes sociais generalistas, mas permanece pouco explorada em comunidades dedicadas à crítica cultural, onde vocabulário áspero contra obras artísticas frequentemente se confunde com ataques interpessoais. Este trabalho apresenta os resultados do ciclo completo de pesquisa sobre o cinema brasileiro no Letterboxd, partindo da coleta e caracterização iniciadas no POC I (1.737 filmes, 1,36 milhão de reviews e 37,2 mil threads) e do estudo intermediário publicado no WebMedia'2025 até uma análise multifatorial em larga escala conduzida com Grandes Modelos de Linguagem (LLMs). Após enriquecer os 660 filmes que concentram 95,78\% das discussões com um novo coletor assíncrono (\texttt{boxdspiderv2}), imputar 10 macro-temas via consenso multi-LLM ($\kappa = 0,640$) e detectar o idioma individual de 145.696 textos, executamos uma classificação estruturada com anotação cega (\emph{blind prompting}, sem acesso a notas, temas, likes ou idioma) em $N = 70.920$ registros (99,78\% do corpus alvo: 35.464 threads e 35.456 reviews singulares). Embora 38,34\% das reviews comentadas critiquem a obra (13,84\% de forma hostil), apenas 5,70\% das threads (2.023 discussões; 7,91\% nas threads com $\ge 2$ comentários) apresentam ataques \emph{ad hominem} nos comentários. Testes inferenciais e regressão logística multivariada ($\text{AUC} = 0,729$) revelam quatro gatilhos centrais: (i) assimetria do ``efeito isca'' (avaliar $\ge 2,0\star$ abaixo da média eleva o \emph{ad hominem} para 19,58\%, $\text{OR}_{\text{ajust}} = 3,34$, enquanto divergir acima não gera hostilidade extra); (ii) contágio do tom da review (ataques hostis à obra quase dobram o risco ajustado, $\text{OR}_{\text{ajust}} = 1,95$); (iii) ``nacionalismo defensivo'' em interações multilíngues (reviews em inglês com nota $\le 2,5\star$ respondidas em português atingem 36,90\% de \emph{ad hominem}, $\text{OR} = 6,10$ frente a críticas equivalentes em português); e (iv) popularidade mainstream ($\ge 50\text{k}$ views: 7,03\% vs.\ 4,15\% no nicho). Em contrapartida, ironia/meme ($\text{OR}_{\text{ajust}} = 0,47$) e críticas longas $\ge 100$ palavras ($\text{OR}_{\text{ajust}} = 0,33$) atuam como fortes amortecedores. Por fim, refutamos duas hipóteses populares: threads hostis não recebem mais curtidas (mediana cai de 3 para 1 like, embora dobrem em comentários) e o fenômeno é orgânico e situacional, não concentrado em ``haters seriais'' (88,66\% dos comentadores hostis ocorrem uma única vez; $\text{Gini} = 0,135$).
+A hostilidade online tem sido amplamente investigada em redes sociais generalistas, mas permanece pouco explorada em comunidades dedicadas à crítica cultural, onde vocabulário áspero contra obras artísticas frequentemente se confunde com ataques interpessoais. Este trabalho apresenta os resultados do ciclo completo de pesquisa sobre o cinema brasileiro no Letterboxd, partindo da coleta e caracterização iniciadas no POC I (1.737 filmes, 1,36 milhão de reviews e 37,2 mil threads) e do estudo intermediário publicado no WebMedia'2025 até uma análise multifatorial em larga escala conduzida com Grandes Modelos de Linguagem (LLMs). Após enriquecer os 660 filmes que concentram 95,78\% das discussões com um novo coletor assíncrono (\texttt{boxdspiderv2}), imputar 10 macro-temas via consenso multi-LLM ($\kappa = 0,640$) e detectar o idioma individual de 145.696 textos, executamos uma classificação estruturada com anotação cega (\emph{blind prompting}, sem acesso a notas, temas, likes ou idioma) em $N = 70.920$ registros (99,78\% do corpus alvo: 35.464 threads e 35.456 reviews singulares). Embora 38,34\% das reviews comentadas critiquem a obra (13,84\% de forma hostil), apenas 5,70\% das threads (2.023 discussões; 7,91\% nas threads com $\ge 2$ comentários) apresentam ataques \emph{ad hominem} nos comentários. Testes inferenciais e regressão logística multivariada ($\text{AUC} = 0,729$) revelam quatro gatilhos centrais: (i) assimetria do ``efeito isca'' (avaliar $\ge 2,0\star$ abaixo da média eleva o \emph{ad hominem} para 19,58\%, $\text{OR}_{\text{ajust}} = 3,34$, enquanto divergir acima não gera hostilidade extra); (ii) contágio do tom da review (ataques hostis à obra quase dobram o risco ajustado, $\text{OR}_{\text{ajust}} = 1,95$); (iii) ``nacionalismo defensivo'' em interações multilíngues (reviews em inglês com nota $\le 2,5\star$ respondidas em português atingem 36,90\% de \emph{ad hominem}, $\text{OR} = 6,10$ frente a críticas equivalentes em português); e (iv) popularidade mainstream ($\ge 50\text{k}$ views: 7,03\% vs.\ 4,15\% no nicho). Em contrapartida, ironia/meme ($\text{OR}_{\text{ajust}} = 0,47$) e críticas longas $\ge 100$ palavras ($\text{OR}_{\text{ajust}} = 0,33$) atuam como fortes amortecedores, e discussões hostis não são recompensadas com mais curtidas (mediana cai de 3 para 1 like, embora dobrem em volume de comentários).
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -75,7 +75,7 @@ Letterboxd, cinema brasileiro, computação social, grandes modelos de linguagem
 % ================== ABSTRACT (EN) ==================
 \begin{otherlanguage}{english}
 \begin{abstract}
-Online hostility has been extensively studied on general-purpose social networks, yet remains underexplored in cultural criticism communities where harsh critiques of artworks are easily conflated with interpersonal abuse. Building upon our prior large-scale collection of Brazilian cinema on Letterboxd (1,737 films, 1.36M reviews, 37.2k discussion threads) and our WebMedia'2025 study on rating normalization, this work conducts a multifactorial investigation of aggressiveness and polarization using open-weight Large Language Models (LLMs). Focusing on the 660 films that concentrate 95.78\% of all threads, we enriched static metadata via a new asynchronous crawler (\texttt{boxdspiderv2}), imputed 10 macro-themes through dual-LLM consensus ($\kappa = 0.640$), detected individual languages across 145,696 texts, and ran blind structured classification (hiding ratings, themes, likes, and language tags) over $N = 70,920$ entries (99.78\% of the target corpus: 35,464 threads and 35,456 standalone reviews). While 38.34\% of commented reviews criticize the film (13.84\% harshly), interpersonal \emph{ad hominem} attacks appear in 5.70\% of threads (2,023 discussions; 7.91\% in threads with $\ge 2$ comments). Hypothesis tests and multivariate logistic regression ($\text{AUC} = 0.729$) uncover four primary drivers: (i) an asymmetric ``bait effect'' (rating $\ge 2.0\star$ below film average raises \emph{ad hominem} to 19.58\%, $\text{OR}_{\text{adj}} = 3.34$, whereas rating above average adds zero conflict); (ii) tone contagion ($\text{OR}_{\text{adj}} = 1.95$ for harsh attacks on the work); (iii) ``defensive nationalism'' in cross-lingual interactions (negative English reviews $\le 2.5\star$ receiving Portuguese replies reach 36.90\% \emph{ad hominem}, $\text{OR} = 6.10$ vs.\ equivalent Portuguese threads); and (iv) mainstream visibility ($\ge 50\text{k}$ views). Conversely, irony/memes ($\text{OR}_{\text{adj}} = 0.47$) and long reviews $\ge 100$ words ($\text{OR}_{\text{adj}} = 0.33$) strongly buffer conflict. Finally, hostile threads are not rewarded with more likes and are not driven by ``serial haters'' (88.66\% of commenters appear in only one hostile thread; $\text{Gini} = 0.135$).
+Online hostility has been extensively studied on general-purpose social networks, yet remains underexplored in cultural criticism communities where harsh critiques of artworks are easily conflated with interpersonal abuse. Building upon our prior large-scale collection of Brazilian cinema on Letterboxd (1,737 films, 1.36M reviews, 37.2k discussion threads) and our WebMedia'2025 study on rating normalization, this work conducts a multifactorial investigation of aggressiveness and polarization using open-weight Large Language Models (LLMs). Focusing on the 660 films that concentrate 95.78\% of all threads, we enriched static metadata via a new asynchronous crawler (\texttt{boxdspiderv2}), imputed 10 macro-themes through dual-LLM consensus ($\kappa = 0.640$), detected individual languages across 145,696 texts, and ran blind structured classification (hiding ratings, themes, likes, and language tags) over $N = 70,920$ entries (99.78\% of the target corpus: 35,464 threads and 35,456 standalone reviews). While 38.34\% of commented reviews criticize the film (13.84\% harshly), interpersonal \emph{ad hominem} attacks appear in 5.70\% of threads (2,023 discussions; 7.91\% in threads with $\ge 2$ comments). Hypothesis tests and multivariate logistic regression ($\text{AUC} = 0.729$) uncover four primary drivers: (i) an asymmetric ``bait effect'' (rating $\ge 2.0\star$ below film average raises \emph{ad hominem} to 19.58\%, $\text{OR}_{\text{adj}} = 3.34$, whereas rating above average adds zero conflict); (ii) tone contagion ($\text{OR}_{\text{adj}} = 1.95$ for harsh attacks on the work); (iii) ``defensive nationalism'' in cross-lingual interactions (negative English reviews $\le 2.5\star$ receiving Portuguese replies reach 36.90\% \emph{ad hominem}, $\text{OR} = 6.10$ vs.\ equivalent Portuguese threads); and (iv) mainstream visibility ($\ge 50\text{k}$ views). Conversely, irony/memes ($\text{OR}_{\text{adj}} = 0.47$) and long reviews $\ge 100$ words ($\text{OR}_{\text{adj}} = 0.33$) strongly buffer conflict, and hostile threads are not rewarded with more likes despite doubling in comment volume.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -93,13 +93,13 @@ Apesar da crescente relevância de comunidades verticalizadas de crítica cultur
 
 Responder a essa pergunta impõe um desafio metodológico central. Em resenhas de cinema, termos agressivos, profanos ou semanticamente negativos são rotineiramente usados para descrever enredos violentos (como crime urbano, ditadura ou terror) ou expressar crítica dura e legítima ao produto cultural (\emph{``roteiro patético, direção amadora''}). Detectores tradicionais de sentimento e classificadores superficiais de toxicidade baseados em léxicos falham sistematicamente nesse domínio, confundindo crítica estética ácida com ataques pessoais (\emph{ad hominem}) direcionados a outros usuários \cite{Pang2008,Davidson2017}.
 
-O presente Trabalho de Conclusão de Curso (TCC) na Universidade Federal de Minas Gerais (UFMG) enfrentou esse problema em duas etapas complementares. Na primeira etapa (\textbf{POC I}) \cite{Trigueiro2025POC1}, desenvolveu-se um coletor em larga escala que produziu um conjunto inédito sobre o cinema brasileiro no Letterboxd, viabilizando também um estudo intermediário publicado no \emph{WebMedia'2025} sobre a normalização algorítmica das notas na plataforma \cite{Trigueiro2025WebMedia}. Nesta segunda etapa (\textbf{POC II}), expandimos a infraestrutura de coleta e enriquecimento e aplicamos Grandes Modelos de Linguagem (LLMs) locais com saída estruturada e protocolo de \textbf{anotação cega (\emph{blind prompting})} sobre o corpus integral de discussões e resenhas pareadas ($N = 70.920$ registros em 660 filmes), separando crítica à obra de agressividade interpessoal.
+O presente Trabalho de Conclusão de Curso (TCC) na Universidade Federal de Minas Gerais (UFMG) enfrentou esse problema em duas etapas complementares. Na primeira etapa (\textbf{POC I}) \cite{Trigueiro2025POC1}, desenvolveu-se um coletor em larga escala \cite{RepoLetterboxdSpider} que produziu um conjunto inédito sobre o cinema brasileiro no Letterboxd, viabilizando também um estudo intermediário publicado no \emph{WebMedia'2025} sobre a normalização algorítmica das notas na plataforma \cite{Trigueiro2025WebMedia}. Nesta segunda etapa (\textbf{POC II}) \cite{RepoPOC2Letterboxd}, expandimos a infraestrutura de coleta e enriquecimento e aplicamos Grandes Modelos de Linguagem (LLMs) locais com saída estruturada e protocolo de \textbf{anotação cega (\emph{blind prompting})} sobre o corpus integral de discussões e resenhas pareadas ($N = 70.920$ registros em 660 filmes), separando crítica à obra de agressividade interpessoal.
 
 Os objetivos específicos alcançados neste trabalho são:
 \begin{enumerate}
-  \item Consolidar e enriquecer o corpus brasileiro do Letterboxd preservando a consistência temporal das métricas sociais do POC I, incorporando metadados estáticos via novo coletor assíncrono (\texttt{boxdspiderv2}), 10 macro-temas por consenso multi-LLM e detecção granular de idiomas em 145.696 textos.
+  \item Consolidar e enriquecer o corpus brasileiro do Letterboxd preservando a consistência temporal das métricas sociais do POC I, incorporando metadados estáticos via novo coletor assíncrono (\texttt{boxdspiderv2} \cite{RepoBoxdSpiderV2}), 10 macro-temas por consenso multi-LLM e detecção granular de idiomas em 145.696 textos.
   \item Projetar e executar em escala um protocolo de classificação cega via LLMs capaz de distinguir crítica construtiva, ataque hostil à obra, ironia/meme e ataques \emph{ad hominem} nos comentários.
-  \item Quantificar a prevalência real de conflito interpessoal na plataforma e testar estatisticamente quatro eixos de hipóteses --- divergência de nota (``efeito isca''), temática e polarização, choque cultural multilíngue e contágio/amortecedores estilísticos --- além de popularidade, engajamento, concentração por usuário (``haters seriais'') e modelagem multivariada.
+  \item Quantificar a prevalência real de conflito interpessoal na plataforma e testar estatisticamente cinco hipóteses de pesquisa --- divergência de nota, temática e polarização, idioma nas interações, tom e formato da crítica original, e popularidade e engajamento --- complementadas por modelagem multivariada.
 \end{enumerate}
 
 O restante deste artigo está organizado da seguinte forma: a Seção~\ref{sec:relacionados} apresenta o referencial teórico e trabalhos correlatos; a Seção~\ref{sec:trajetoria} sintetiza a trajetória do POC I ao corpus enriquecido do POC II; a Seção~\ref{sec:metodologia} detalha o enriquecimento semântico/linguístico, as hipóteses, o protocolo de anotação cega e as diretrizes éticas e de transparência no uso de IA; a Seção~\ref{sec:resultados} discute os achados empíricos e modelos estatísticos; a Seção~\ref{sec:limitacoes} examina limitações e trabalhos futuros; e a Seção~\ref{sec:conclusao} encerra o trabalho.
@@ -128,9 +128,9 @@ O avanço dos modelos de linguagem pré-treinados \cite{Qiu2020} e dos LLMs inst
 Para contextualizar a base empírica deste artigo sem repetir extensivamente o relatório anterior \cite{Trigueiro2025POC1}, resumimos abaixo a evolução técnica construída ao longo dos dois semestres do TCC e da publicação intermediária.
 
 \subsection{Infraestrutura de Coleta e Dataset Base (POC I)}
-Diante da inexistência de API pública no Letterboxd, o POC I desenvolveu um crawler modular em Python com Selenium WebDriver \cite{Mitchell2018,Olston2010} estruturado em três estágios independentes (\emph{discovery} de títulos em \texttt{/films/country/brazil/}, extração de URLs de reviews combinando três ordenações --- popularidade, recência e nota --- e extração completa dos campos e comentários aninhados), incorporando \emph{checkpointing} idempotente, \emph{lock files}, \emph{retry} com backoff exponencial e \emph{rate limiting} conservador (2--5\,s) \cite{Trigueiro2025POC1}.
+Diante da inexistência de API pública no Letterboxd, o POC I desenvolveu um crawler modular em Python com Selenium WebDriver (\texttt{letterboxdspider} \cite{RepoLetterboxdSpider}) \cite{Mitchell2018,Olston2010} estruturado em três estágios independentes (\emph{discovery} de títulos em \texttt{/films/country/brazil/}, extração de URLs de reviews combinando três ordenações --- popularidade, recência e nota --- e extração completa dos campos e comentários aninhados), incorporando \emph{checkpointing} idempotente, \emph{lock files}, \emph{retry} com backoff exponencial e \emph{rate limiting} conservador (2--5\,s) \cite{Trigueiro2025POC1}.
 
-A partir de cerca de 20.000 títulos associados ao Brasil, aplicaram-se três critérios de elegibilidade: (i) idioma português (ou sem idioma falado, ex.: animações/mudos nacionais); (ii) longa-metragem ($\ge 40$ minutos, padrão da Academia); e (iii) mínimo de 200 avaliações (\texttt{ratedCount} $\ge 200$, limiar do site para exibir nota oficial). Após auditoria e remoção de 38 linhas duplicadas no arquivo bruto de 844\,MB, o dataset consolidado do POC I compreende \textbf{1.737 filmes brasileiros} (1925--2025, com 75\% pós-2000), \textbf{1.363.624 reviews únicas} (cobertura global de 73,88\% das 1.845.617 reviews listadas na plataforma, com 97\% dos filmes coletados integralmente devido ao limite de paginação de $\approx$20\,k reviews nos maiores sucessos) e \textbf{37.193 threads de discussão} distribuídas em 1.400 filmes, somando \textbf{77.460 comentários aninhados}.
+A partir de cerca de 20.000 títulos associados ao Brasil, aplicaram-se três critérios de elegibilidade: (i) idioma português (ou sem idioma falado, ex.: animações/mudos nacionais); (ii) longa-metragem ($\ge 40$ minutos, padrão da Academia); e (iii) mínimo de 200 avaliações (\texttt{ratedCount} $\ge 200$, limiar do site para exibir nota oficial). O dataset consolidado do POC I compreende \textbf{1.737 filmes brasileiros} (1925--2025, com 75\% pós-2000), \textbf{1.363.624 reviews únicas} (cobertura global de 73,88\% das 1.845.617 reviews listadas na plataforma, com 97\% dos filmes coletados integralmente devido ao limite de paginação de $\approx$20\,k reviews nos maiores sucessos) e \textbf{37.193 threads de discussão} distribuídas em 1.400 filmes, somando \textbf{77.460 comentários aninhados}.
 
 \subsection{Ponte Analítica: Artigo WebMedia'2025 (``Behind the Stars'')}
 Entre o POC I e o POC II, utilizamos o catálogo de 1.737 filmes para investigar a discrepância $\Delta = R_{\text{official}} - R_{\text{true}}$ entre a nota exibida pelo Letterboxd e a média aritmética real do histograma de estrelas \cite{Trigueiro2025WebMedia}. Provamos uma forte compressão algorítmica em direção ao centro ($r = -0,903$): filmes altamente avaliados sofrem penalização sistemática ($\Delta < 0$ em 97,8\% dos casos), enquanto filmes medianos recebem impulso ($\Delta > 0$ em 91,9\%), com a popularidade atuando como estabilizador ($r = -0,083, p = 5,73 \times 10^{-4}$).
@@ -145,12 +145,12 @@ Fundamentalmente para o POC II, o estudo aplicou \emph{K-Means} ($k=4$) sobre os
 \end{figure}
 
 \subsection{Novo Coletor Assíncrono (\texttt{boxdspiderv2}) e Consistência Temporal}
-Os metadados extraídos no POC I careciam de sinopses, temas nativos (\emph{themes}), equipe técnica completa e produtoras, além de sofrerem truncamento do elenco (máximo de 10 nomes) e omissão ocasional de co-diretores. Para sanar essas lacunas sem incorrer na lentidão do Selenium, desenvolveu-se paralelamente o \texttt{boxdspiderv2}, um coletor assíncrono baseado em requisições HTTP diretas (\texttt{curl\_cffi}), parser em C (\texttt{selectolax}) e persistência em \texttt{aiosqlite} (modo WAL), capaz de coletar os metadados estáticos de 660 filmes em apenas \textbf{86 segundos}.
+Os metadados extraídos no POC I careciam de sinopses, temas nativos (\emph{themes}), equipe técnica completa e produtoras, além de sofrerem truncamento do elenco (máximo de 10 nomes) e omissão ocasional de co-diretores. Para sanar essas lacunas sem incorrer na lentidão do Selenium, desenvolveu-se paralelamente o \texttt{boxdspiderv2} \cite{RepoBoxdSpiderV2}, um coletor assíncrono baseado em requisições HTTP diretas (\texttt{curl\_cffi}), parser em C (\texttt{selectolax}) e persistência em \texttt{aiosqlite} (modo WAL), capaz de coletar os metadados estáticos de 660 filmes em apenas \textbf{86 segundos}.
 
 Uma regra metodológica crítica guiou a mesclagem v1+v2: \textbf{preservar integralmente todas as métricas dinâmicas/sociais do POC I} (\texttt{viewsCount}, \texttt{ratedCount}, \texttt{likesCount}, notas e histograma \texttt{starRatingsDistribution}) para manter exata consistência temporal com a época em que as reviews foram coletadas, incorporando do \texttt{boxdspiderv2} exclusivamente atributos estáticos da obra: sinopses (cobertura de 99,4\%, 656/660 filmes), \emph{tagline} (32,3\%), \emph{themes} nativos, \emph{crew} (99,4\%), \emph{studios} (95,3\%), idiomas falados, além de corrigir co-diretores em 71 filmes, gêneros em 54 e elenco completo em 537.
 
 \subsection{Recorte Analítico de Pareto e Base Pareada}
-Durante a higienização, identificamos e descartamos 3 registros anômalos correspondentes a vídeos amadores do YouTube removidos do Letterboxd (HTTP 404). Sobre os demais títulos, a distribuição de discussões exibe fortíssima concentração de Pareto (Fig.~\ref{fig:pareto}): reter apenas filmes com $\ge 5$ threads seleciona \textbf{660 filmes (38,0\% do catálogo)}, mas preserva \textbf{95,78\% de todas as threads (35.623)} e \textbf{96,33\% de todos os comentários (74.617)}, além de 90,17\% de todas as reviews do dataset bruto.
+A distribuição de discussões entre os títulos coletados exibe fortíssima concentração de Pareto (Fig.~\ref{fig:pareto}): reter apenas filmes válidos com $\ge 5$ threads seleciona \textbf{660 filmes (38,0\% do catálogo)}, mas preserva \textbf{95,78\% de todas as threads (35.623)} e \textbf{96,33\% de todos os comentários (74.617)}, além de 90,17\% de todas as reviews do dataset bruto.
 
 Para estabelecer um grupo de comparação que permita contrastar o tom de resenhas que geram debate contra resenhas que não recebem respostas, pareamos as 35.623 threads (sem corte mínimo de tamanho) em proporção aproximada de 1:1 com \textbf{35.456 reviews singulares sem comentários} nos mesmos 660 filmes, selecionadas por visibilidade e substância textual ($\ge 5$ curtidas e $\ge 15$ palavras), totalizando \textbf{71.079 registros alvo} (Tabela~\ref{tab:corpus_pipeline}).
 
@@ -166,19 +166,20 @@ Para estabelecer um grupo de comparação que permita contrastar o tom de resenh
 \caption{Evolução do Corpus: do Dataset Bruto (POC I) à Classificação Integral via LLM (POC II)}
 \label{tab:corpus_pipeline}
 \scriptsize
-\begin{tabularx}{\columnwidth}{@{}lrrr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
 \toprule
-\textbf{Métrica do Corpus} & \textbf{Bruto (POC I)} & \textbf{Alvo (POC II)} & \textbf{Classificado} \\
+\textbf{Métrica do Corpus} & \textbf{Bruto} & \textbf{Alvo POC II} & \textbf{Classificado} \\
 \midrule
-Filmes brasileiros válidos & 1.737 & 660 (38,0\%) & 660 (100,0\%) \\
+Filmes brasileiros válidos & 1.737 & 660 (38,0\%) & 660 (100\%) \\
 Reviews únicas totais & 1.363.624 & 1.229.560 & --- \\
-Threads (\texttt{commentsCount} $> 0$) & 37.193 & 35.623 (95,8\%) & 35.464 (99,6\%) \\
-\quad Threads com $\ge 2$ comentários & --- & 15.489 & 15.346 (99,1\%) \\
-\quad Threads com $1$ comentário & --- & 20.134 & 20.118 (99,9\%) \\
+Threads (\texttt{comments} $> 0$) & 37.193 & 35.623 (95,8\%) & 35.464 (99,6\%) \\
+\quad Com $\ge 2$ comentários & --- & 15.489 & 15.346 (99,1\%) \\
+\quad Com $1$ comentário & --- & 20.134 & 20.118 (99,9\%) \\
 Comentários aninhados & 77.460 & 74.617 (96,3\%) & 74.018 (99,2\%) \\
-Reviews singulares pareadas & --- & 35.456 & 35.456 (100,0\%) \\
+Singulares pareadas & --- & 35.456 & 35.456 (100\%) \\
 \midrule
-\textbf{Total submetido à LLM} & --- & \textbf{71.079} & \textbf{70.920 (99,78\%)} \\
+\textbf{Total submetido à LLM} & --- & \textbf{71.079} & \textbf{70.920 (99,8\%)} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -191,7 +192,7 @@ Reviews singulares pareadas & --- & 35.456 & 35.456 (100,0\%) \\
 \subsection{Imputação de 10 Macro-Temas via Consenso Multi-LLM}
 Uma descoberta relevante durante o enriquecimento foi o forte viés linguístico dos \emph{themes} nativos do Letterboxd (gerados pelo motor terceirizado \emph{Nanocrowd}): apenas \textbf{37 dos 660 filmes (5,6\%)} possuem temas nativos, pois o algoritmo exige alto volume de resenhas em inglês --- deixando sem classificação grandes sucessos domésticos como \emph{Estômago}, \emph{Bingo}, \emph{Marighella} e \emph{Minha Mãe é uma Peça}.
 
-Para superar essa lacuna com rigor, consolidamos os 63 rótulos granulares nativos em uma taxonomia de \textbf{10 Macro-Temas} mutuamente interpretáveis (Fig.~\ref{fig:macro_themes_dist}) e classificamos todos os 660 filmes (1 tema primário e até 2 secundários) a partir de título, ano, direção, elenco, gêneros, sinopse e temas nativos (quando presentes) usando dois LLMs independentes de famílias distintas executados via Ollama (\emph{Structured Outputs}, \texttt{temp=0.0}): \texttt{mistral-small:22b} (8,12\,min; 1,36 filmes/s) e \texttt{olmo-3.1:32b-instruct} (9,64\,min; 1,14 filmes/s).
+Para superar essa lacuna com rigor, consolidamos os 63 rótulos granulares nativos em uma taxonomia de \textbf{10 Macro-Temas} mutuamente interpretáveis (Fig.~\ref{fig:macro_themes_dist}) e classificamos todos os 660 filmes (1 tema primário e até 2 secundários) a partir de título, ano, direção, elenco, gêneros, sinopse e temas nativos (quando presentes) usando dois LLMs independentes de famílias distintas executados via Ollama (\emph{Structured Outputs}, \texttt{temp=0.0}): \texttt{mistral-small:22b} e \texttt{olmo-3.1:32b-instruct}.
 
 Os dois modelos atingiram excelente concordância inter-anotadores sobre os 660 filmes: \textbf{99,09\%} de sobreposição temática (654/660), \textbf{97,12\%} de presença do tema primário de um modelo no Top-3 do outro (641/660), \textbf{68,79\%} de coincidência exata no tema primário (454/660) e \textbf{Kappa de Cohen $\kappa = 0,640$} (concordância substancial em 10 classes). Embora \emph{Drama Familiar \& Cotidiano} lidere em número de títulos (22,0\%, 145 filmes), \emph{Crime \& Violência Urbana} lidera em threads primárias (7.402 threads) e \emph{Política, História \& Justiça Social} exibe forte desproporção: é tema primário em 10,2\% dos filmes (67), mas ocorre como primário ou secundário em 35,5\% dos filmes (234), concentrando \textbf{48,6\% de todas as threads} (17.313).
 
@@ -215,13 +216,13 @@ Aplicado aos \textbf{145.696 textos} (71.079 reviews e 74.617 comentários), o p
 \end{figure*}
 
 \subsection{Hipóteses de Pesquisa}
-Estruturamos a investigação empírica em torno de quatro hipóteses principais (H1--H4) complementadas por três frentes estruturais da proposta original:
+Estruturamos a investigação empírica em torno de cinco hipóteses de pesquisa (H1--H5):
 \begin{itemize}
-  \item \textbf{H1 (Nota Atribuída e ``Efeito Isca''):} Notas baixas (\texttt{reviewRating}) e divergência negativa em relação à média do filme ($\Delta = r_{\text{review}} - \mu_{\text{filme}}$) elevam de forma assimétrica a probabilidade de ataques \emph{ad hominem} nos comentários.
-  \item \textbf{H2 (Temática e Polarização da Obra):} Filmes de temática sociopolítica ou pertencentes ao perfil \emph{Polarizing} (K-Means do WebMedia'2025) concentram maiores taxas de hostilidade interpessoal.
-  \item \textbf{H3 (Idioma e ``Nacionalismo Defensivo''):} Interações multilíngues --- em particular críticas estrangeiras em inglês sobre filmes brasileiros respondidas em português (\texttt{EN$\rightarrow$PT}) --- amplificam conflitos pessoais.
-  \item \textbf{H4 (Tom, Contágio e Amortecedores):} O tom hostil da review original contagia os comentários, enquanto o uso de ironia/meme e a escrita de críticas longas e fundamentadas amortecem revides pessoais.
-  \item \textbf{Frentes Complementares:} (i) efeito da popularidade do filme (\texttt{viewsCount}, ``furar a bolha''); (ii) recompensa em engajamento (\texttt{reviewLikesCount} e \texttt{commentsCount}); e (iii) perfil de usuários (``haters seriais'' concentrando ataques em lei de potência vs.\ fenômeno orgânico difuso).
+  \item \textbf{H1 (Nota Atribuída e Divergência de Opinião):} A nota dada pelo avaliador (\texttt{reviewRating}) e o seu distanciamento em relação à média do filme ($\Delta = r_{\text{review}} - \mu_{\text{filme}}$) aumentam a probabilidade de o autor sofrer ataques pessoais (\emph{ad hominem}) nos comentários?
+  \item \textbf{H2 (Temática e Polarização da Obra):} Filmes que abordam temáticas sensíveis (como política e violência) ou que apresentam distribuições de notas fortemente divididas (perfil \emph{Polarizing} do WebMedia'2025) geram maior proporção de conflitos interpessoais nas discussões?
+  \item \textbf{H3 (Idioma na Interação):} O idioma empregado na review e nos comentários --- incluindo interações multilíngues entre usuários de diferentes línguas --- influencia a dinâmica e a frequência de agressividade nas discussões?
+  \item \textbf{H4 (Tom e Formato da Crítica Original):} O nível de hostilidade direcionado à obra na review original, a extensão do texto e o uso de ironia ou humor influenciam a probabilidade de surgimento de ataques interpessoais nas respostas?
+  \item \textbf{H5 (Popularidade da Obra e Engajamento):} Filmes com maior visibilidade e alcance na plataforma (\texttt{viewsCount}) atraem maior proporção de conflitos interpessoais do que obras de nicho, e discussões com ataques pessoais associam-se a maiores métricas de engajamento (\texttt{reviewLikesCount} e \texttt{commentsCount})?
 \end{itemize}
 
 \subsection{Protocolo de Classificação Cega (\emph{Blind Prompting}) e Escala}
@@ -238,21 +239,28 @@ A saída foi imposta via JSON Schema (\emph{Ollama Structured Outputs}, \texttt{
   \item \texttt{hostile\_comments\_count}: inteiro $\ge 0$.
 \end{enumerate}
 
-Antes da inferência em escala, realizamos um \textbf{piloto estratificado} ($N = 20$: 10 threads controversas e 10 reviews singulares em títulos representativos como \emph{Cidade de Deus}, \emph{Ainda Estou Aqui}, \emph{Bacurau} e \emph{Tropa de Elite}) comparando \texttt{mistral-small:22b} e \texttt{olmo-3.1:32b-instruct}. O \texttt{mistral-small:22b} apresentou aderência integral ao schema com \textbf{44\% maior velocidade} (0,498 vs.\ 0,345 itens/s). Entre os dois modelos no piloto, a concordância foi alta em \texttt{review\_is\_ironic\_or\_meme} (95,0\%, $\kappa = 0,773$) e \texttt{review\_attack\_on\_work} (85,0\%, $\kappa = 0,767$ em 3 classes), e moderada em \texttt{comment\_ad\_hominem\_level} nas 10 threads (70,0\% binária, $\kappa = 0,348$; 60,0\% em 3 classes), refletindo divergências limítrofes entre sarcasmo passivo-agressivo e debate áspero.
+Antes da inferência em escala, realizamos um \textbf{piloto estratificado} ($N = 20$: 10 threads controversas e 10 reviews singulares em títulos representativos como \emph{Cidade de Deus}, \emph{Ainda Estou Aqui}, \emph{Bacurau} e \emph{Tropa de Elite}) comparando \texttt{mistral-small:22b} e \texttt{olmo-3.1:32b-instruct}. O \texttt{mistral-small:22b} apresentou aderência integral ao schema com cerca de \textbf{44\% maior eficiência de processamento}. Entre os dois modelos no piloto, a concordância foi alta em \texttt{review\_is\_ironic\_or\_meme} (95,0\%, $\kappa = 0,773$) e \texttt{review\_attack\_on\_work} (85,0\%, $\kappa = 0,767$ em 3 classes), e moderada em \texttt{comment\_ad\_hominem\_level} nas 10 threads (70,0\% binária, $\kappa = 0,348$; 60,0\% em 3 classes), refletindo divergências limítrofes entre sarcasmo passivo-agressivo e debate áspero.
 
-Selecionado o \texttt{mistral-small:22b}, organizamos a fila de 71.079 itens em ondas priorizadas (Onda 1A estratificada nos 660 filmes, Onda 1B cobrindo 100\% das threads com $\ge 2$ comentários, e Ondas 2--3 cobrindo threads de 1 comentário e singulares restantes). A execução integral rodou continuamente em servidor dedicado do DCC/UFMG por \textbf{29,72 horas} (106.986\,s; média de 0,664 itens/s), classificando com sucesso \textbf{70.920 de 71.079 registros (99,78\%)}: \textbf{35.464 threads} (99,55\% de todas as threads e 99,20\% dos comentários) e \textbf{35.456 singulares (100,0\%)}. Os 159 itens não classificados (0,22\%) decorreram de falhas pontuais de resposta JSON/timeout. \emph{Nota metodológica:} o pôster apresentado previamente na mostra da disciplina reportou o recorte prioritário inicial ($N = 20.768$, contendo 16.768 threads com peso maior em threads longas, com taxa de 6,96\% de \emph{ad hominem}); este relatório consolida o corpus integral ($N = 70.920$), confirmando integralmente a direção de todos os achados e permitindo controlar o efeito do tamanho das threads.
+Selecionado o \texttt{mistral-small:22b}, organizamos a fila de 71.079 itens em ondas priorizadas (Onda 1A estratificada nos 660 filmes, Onda 1B cobrindo 100\% das threads com $\ge 2$ comentários, e Ondas 2--3 cobrindo threads de 1 comentário e singulares restantes). A execução integral rodou continuamente em servidor dedicado do DCC/UFMG por aproximadamente \textbf{30 horas}, classificando com sucesso \textbf{70.920 de 71.079 registros (99,78\%)}: \textbf{35.464 threads} (99,55\% de todas as threads e 99,20\% dos comentários) e \textbf{35.456 singulares (100,0\%)}. Os 159 itens não classificados (0,22\%) decorreram de falhas pontuais de resposta JSON/timeout. \emph{Nota metodológica:} o pôster apresentado previamente na mostra da disciplina reportou o recorte prioritário inicial ($N = 20.768$, contendo 16.768 threads com peso maior em threads longas, com taxa de 6,96\% de \emph{ad hominem}); este relatório consolida o corpus integral ($N = 70.920$), confirmando integralmente a direção de todos os achados e permitindo controlar o efeito do tamanho das threads.
 
 \subsection{Análise Estatística, Ética e Declaração de Uso de IA}
-As associações categóricas foram avaliadas por testes qui-quadrado de independência ($\chi^2$), $V$ de Cramér, razões de chances (\emph{Odds Ratio}, OR) com intervalos de confiança de 95\% (Woolf) e correlação de Spearman ($\rho$). Diferenças em métricas assimétricas de engajamento (likes e comentários) foram testadas via Mann-Whitney U bilateral. Para isolar o efeito independente de cada gatilho controlando simultaneamente pela exposição ao volume de respostas ($\ln(1 + \text{commentsCount})$), ajustou-se um modelo de \textbf{regressão logística multivariada} por máxima verossimilhança (Newton-CG).
+As associações categóricas foram avaliadas por testes qui-quadrado de independência ($\chi^2$), $V$ de Cramér, razões de chances (\emph{Odds Ratio}, OR) com intervalos de confiança de 95\% (Woolf) e correlação de Spearman ($\rho$). Diferenças em métricas assimétricas de engajamento (likes e comentários) foram testadas via Mann-Whitney U bilateral. Como múltiplas variáveis coocorrem na prática (por exemplo, filmes políticos também tendem a ser mais populares e a acumular threads mais longas), ajustamos adicionalmente um modelo de \textbf{regressão logística multivariada} por máxima verossimilhança para isolar o efeito independente de cada fator, controlando simultaneamente pela exposição ao volume de respostas ($\ln(1 + \text{commentsCount})$).
 
-\textbf{Ética e Privacidade:} Todos os dados provêm de páginas públicas do Letterboxd acessadas sem autenticação. Nenhum identificador individual (\texttt{username}) ou texto bruto de usuários é exposto neste relatório ou redistribuído no repositório público do projeto, que disponibiliza apenas código, sumários estatísticos agregados e figuras, mantendo os datasets completos restritos a uso acadêmico em conformidade com o protocolo do WebMedia'2025 \cite{Trigueiro2025WebMedia}.
+\textbf{Ética e Privacidade:} Todos os dados provêm de páginas públicas do Letterboxd acessadas sem autenticação. Nenhum identificador individual (\texttt{username}) ou texto bruto de usuários é exposto neste relatório ou redistribuído no repositório público do projeto \cite{RepoPOC2Letterboxd}, que disponibiliza apenas código, sumários estatísticos agregados, o pôster final e este relatório, mantendo os datasets completos restritos a uso acadêmico em conformidade com o protocolo do WebMedia'2025 \cite{Trigueiro2025WebMedia}.
 
-\textbf{Declaração de Uso de Ferramentas de IA:} Em atendimento às diretrizes da disciplina, esclarecemos dois papéis distintos da IA neste trabalho: (i) \emph{papel científico/experimental}, com o emprego dos LLMs abertos locais \texttt{mistral-small:22b} e \texttt{olmo-3.1:32b-instruct} como instrumento de classificação semântica de temas e agressividade, sob protocolos documentados e reprodutíveis; e (ii) \emph{papel de apoio técnico}, com o uso de assistentes baseados em IA generativa como suporte na engenharia dos scripts Python, organização da formatação LaTeX e revisão estilística, sendo todas as hipóteses, decisões metodológicas, verificações estatísticas e interpretações científicas conduzidas e validadas pelo autor sob supervisão do orientador.
+\textbf{Declaração de Uso de Ferramentas de IA:} Em atendimento às diretrizes da disciplina, esclarecemos dois papéis distintos da IA neste trabalho: (i) \emph{papel científico/experimental}, com o emprego dos LLMs abertos locais \texttt{mistral-small:22b} e \texttt{olmo-3.1:32b-instruct} como instrumento de classificação semântica de temas e agressividade, sob protocolos documentados e reprodutíveis; e (ii) \emph{papel de apoio técnico}, com o uso de assistentes baseados em IA generativa como suporte na engenharia dos scripts Python, organização da formatação LaTeX e revisão estilística, sendo todas as hipóteses, decisões metodológicas, verificações estatísticas e interpretações científicas conduzidas e validadas pelo autor.
 
 % ==============================================================================
 \section{Resultados e Discussão}
 \label{sec:resultados}
 % ==============================================================================
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figs/fig05_work_vs_people_overview.png}
+  \caption{Panorama geral da classificação cega ($N = 70.920$): (A) comparação do tom das reviews entre threads comentadas e reviews singulares; (B) prevalência e alvo da agressividade interpessoal (\emph{ad hominem}) nos comentários das 35.464 threads.}
+  \label{fig:overview}
+\end{figure*}
 
 \subsection{Panorama Geral: Crítica à Obra vs.\ Agressividade Interpessoal}
 A Tabela~\ref{tab:overview} e a Fig.~\ref{fig:overview} sintetizam a separação entre crítica cultural e conflito entre usuários no corpus completo ($N = 70.920$). Os resultados comprovam que a crítica negativa ao filme é um comportamento corriqueiro e legítimo na plataforma: \textbf{38,34\% das reviews comentadas} (13.596) contêm crítica à obra, sendo 24,50\% construtivas e 13,84\% ataques hostis ao filme, direção ou elenco. Contudo, a vasta maioria das discussões permanece civilizada: 90,54\% das threads (32.109) exibem dinâmica amigável ou de concordância e 5,90\% (2.092) configuram debate civilizado.
@@ -263,27 +271,28 @@ O contraste entre \textbf{threads} ($N = 35.464$) e \textbf{reviews singulares s
 
 \begin{table}[t]
 \centering
-\caption{Panorama Geral do Corpus Classificado ($N = 70.920$): Tom da Review (Threads vs.\ Singulares) e Agressividade nos Comentários}
+\caption{Panorama Geral ($N = 70.920$): Tom da Review e Agressividade nos Comentários}
 \label{tab:overview}
 \scriptsize
-\begin{tabularx}{\columnwidth}{@{}lrrr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
 \toprule
-\textbf{Categoria / Indicador} & \textbf{Threads} & \textbf{Singulares} & \textbf{OR / Detalhe} \\
- & ($N=35.464$) & ($N=35.456$) & \\
+\textbf{Categoria / Indicador} & \textbf{Threads} & \textbf{Singul.} & \textbf{OR / Detalhe} \\
+ & (35.464) & (35.456) & \\
 \midrule
 \multicolumn{4}{@{}l}{\textit{Tom da Review Original}} \\
 Crítica construtiva à obra & 24,50\% & 22,59\% & --- \\
-Ataque hostil à obra (HARSH) & 13,84\% & 5,08\% & $\text{OR}=3,00^{***}$ \\
+Ataque hostil à obra & 13,84\% & 5,08\% & $\text{OR}=3,00^{***}$ \\
 Review provoca/insulta público & 1,22\% & 3,31\% & $\text{OR}=0,36^{***}$ \\
 Uso de ironia ou meme & 21,55\% & 6,55\% & $\text{OR}=3,92^{***}$ \\
 \midrule
-\multicolumn{4}{@{}l}{\textit{Comentários nas Threads ($N=35.464$ threads; $74.018$ comentários)}} \\
-Qualquer \emph{Ad Hominem} & \textbf{5,70\%} & --- & 2.023 threads \\
-\quad Insulto pessoal direto & 4,19\% & --- & 1.485 threads \\
-\quad Sarcasmo / passivo-agressivo & 1,52\% & --- & 538 threads \\
-Alvo: Autor da review original & 4,69\% & --- & 1.665 threads \\
-Alvo: Outros comentadores & 1,06\% & --- & 375 threads \\
-\emph{Ad Hominem} ($\ge 2$ vs.\ $1$ coment.) & 7,91\% vs.\ 4,02\% & --- & $\text{OR}=2,05^{***}$ \\
+\multicolumn{4}{@{}l}{\textit{Comentários nas Threads ($35.464$ threads; $74.018$ comentários)}} \\
+Qualquer \emph{Ad Hominem} & \textbf{5,70\%} & --- & 2.023 thr. \\
+\quad Insulto pessoal direto & 4,19\% & --- & 1.485 thr. \\
+\quad Sarcasmo / passivo-agressivo & 1,52\% & --- & 538 thr. \\
+Alvo: Autor da review & 4,69\% & --- & 1.665 thr. \\
+Alvo: Outros comentadores & 1,06\% & --- & 375 thr. \\
+Threads $\ge 2$ vs.\ $1$ coment. & 7,9\% / 4,0\% & --- & $\text{OR}=2,05^{***}$ \\
 \bottomrule
 \multicolumn{4}{@{}l}{\scriptsize $^{***}p < 10^{-50}$ em testes $\chi^2$ de independência.}
 \end{tabularx}
@@ -291,9 +300,9 @@ Alvo: Outros comentadores & 1,06\% & --- & 375 threads \\
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{figs/fig05_work_vs_people_overview.png}
-  \caption{Panorama geral da classificação cega ($N = 70.920$): (A) comparação do tom das reviews entre threads comentadas e reviews singulares; (B) prevalência e alvo da agressividade interpessoal (\emph{ad hominem}) nos comentários das 35.464 threads.}
-  \label{fig:overview}
+  \includegraphics[width=0.92\textwidth]{figs/fig06_reviewer_rating_and_bait.png}
+  \caption{Teste de H1 ($n = 33.424$ threads com nota): (A) queda estritamente monotônica do \emph{ad hominem} conforme a nota dada sobe; (B) forte assimetria do ``efeito isca'' em função da divergência $\Delta = r_{\text{review}} - \mu_{\text{filme}}$.}
+  \label{fig:h1_bait}
 \end{figure*}
 
 \subsection{H1---Nota Atribuída e Assimetria do ``Efeito Isca''}
@@ -310,9 +319,9 @@ O resultado mais revelador emerge ao analisarmos a divergência em relação à 
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{figs/fig06_reviewer_rating_and_bait.png}
-  \caption{Teste de H1 ($n = 33.424$ threads com nota): (A) queda estritamente monotônica do \emph{ad hominem} conforme a nota dada sobe; (B) forte assimetria do ``efeito isca'' em função da divergência $\Delta = r_{\text{review}} - \mu_{\text{filme}}$.}
-  \label{fig:h1_bait}
+  \includegraphics[width=0.88\textwidth]{figs/fig07_macro_themes_hostility.png}
+  \caption{Comparação entre agressividade interpessoal (\emph{ad hominem} nos comentários) e ataque hostil à obra nas reviews nos 10 Macro-Temas ($N = 35.464$ threads).}
+  \label{fig:themes_hostility}
 \end{figure*}
 
 \subsection{H2---Fator Temático e Perfis de Polarização}
@@ -320,9 +329,9 @@ A distribuição de agressividade varia de modo altamente significativo entre os
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.88\textwidth]{figs/fig07_macro_themes_hostility.png}
-  \caption{Comparação entre agressividade interpessoal (\emph{ad hominem} nos comentários) e ataque hostil à obra nas reviews nos 10 Macro-Temas ($N = 35.464$ threads).}
-  \label{fig:themes_hostility}
+  \includegraphics[width=0.92\textwidth]{figs/fig08_polarization_and_language_clash.png}
+  \caption{Análise de H2 e H3 ($N = 35.464$ threads): (A) contraste entre ataque à obra e ataque pessoal nos 4 perfis K-Means do WebMedia'2025; (B) efeito 2D de ``nacionalismo defensivo'' cruzando idioma da interação e nota da review.}
+  \label{fig:polar_lang}
 \end{figure*}
 
 O cruzamento com os \textbf{4 perfis K-Means do WebMedia'2025} ($\chi^2 = 47,61, df = 3, p = 2,6 \times 10^{-10}$, Fig.~\ref{fig:polar_lang}A) ilustra de forma cristalina por que distinguir ataque à obra de ataque pessoal é indispensável: filmes \emph{Tepid/Balanced} (recepção fraca/mediana, $n = 3.824$) concentram uma taxa massiva de \textbf{35,54\% de ataques hostis à obra}, acompanhados de 6,83\% de \emph{ad hominem}; já o perfil \emph{Polarizing} ($n = 12.418$, que inclui \emph{Ainda Estou Aqui}, \emph{Cidade de Deus}, \emph{Tropa de Elite} e \emph{O Auto da Compadecida}) exibe a \textbf{menor taxa de ataques à obra (8,74\%)}, mas lidera em \textbf{insulto pessoal direto (4,91\%)} e atinge 6,49\% de \emph{ad hominem} total ($\text{OR} = 1,40$, IC 95\% [1,26; 1,56] frente a \emph{Highly-Rated}, que marca 4,73\%). De modo consistente, nos quartis de desvio-padrão das notas do filme (\texttt{ratingStdDev}, $\chi^2 = 52,37, p = 2,5 \times 10^{-11}$), emerge uma curva em ``U'': o conflito é maior nos extremos de consenso rígido ($Q_1 \le 0,69\star$: 6,73\%, onde qualquer nota baixa gera grande $\Delta$) e de alta dispersão ($Q_4 > 0,93\star$: 6,45\%) do que nos quartis intermediários ($Q_2$: 4,75\%; $Q_3$: 4,89\%).
@@ -334,9 +343,9 @@ Ao estratificar essa dinâmica pela nota da review (interação 2D Idioma $\time
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{figs/fig08_polarization_and_language_clash.png}
-  \caption{Análise de H2 e H3 ($N = 35.464$ threads): (A) contraste entre ataque à obra e ataque pessoal nos 4 perfis K-Means do WebMedia'2025; (B) efeito 2D de ``nacionalismo defensivo'' cruzando idioma da interação e nota da review.}
-  \label{fig:polar_lang}
+  \includegraphics[width=0.92\textwidth]{figs/fig10_contagion_irony_and_length.png}
+  \caption{Teste de H4 ($N = 35.464$ threads): (A) contágio do tom da review original sobre o \emph{ad hominem} nos comentários; (B) efeito amortecedor de humor/meme e da extensão textual fundamentada ($\ge 100$ palavras).}
+  \label{fig:contagion}
 \end{figure*}
 
 \subsection{H4---Contágio da Hostilidade e Amortecedores Retóricos}
@@ -350,65 +359,40 @@ Em sentido inverso, identificamos dois potentes \textbf{amortecedores retóricos
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{figs/fig10_contagion_irony_and_length.png}
-  \caption{Teste de H4 ($N = 35.464$ threads): (A) contágio do tom da review original sobre o \emph{ad hominem} nos comentários; (B) efeito amortecedor de humor/meme e da extensão textual fundamentada ($\ge 100$ palavras).}
-  \label{fig:contagion}
-\end{figure*}
-
-\subsection{Popularidade, Engajamento, ``Haters Seriais'' e Regressão Multivariada}
-\textbf{Popularidade (``Furando a Bolha''):} Conforme a Fig.~\ref{fig:pop_eng}A, à medida que um filme transita do nicho cinefílico ($< 2\text{k}$ views) ao sucesso \emph{mainstream} ($\ge 50\text{k}$ views), a taxa de ataques hostis à obra \textbf{cai} de 16,51\%--18,12\% para 10,48\%, enquanto o \emph{ad hominem} entre usuários \textbf{cresce monotonicamente} de \textbf{4,15\%} ($<2\text{k}$) para 5,07\% ($2\text{k}$--$10\text{k}$), 5,29\% ($10\text{k}$--$50\text{k}$) e \textbf{7,03\%} ($\ge 50\text{k}$; $\chi^2 = 51,46, p = 3,9 \times 10^{-11}, \text{OR} = 1,75$). Em termos de volume absoluto, o conflito concentra-se em títulos de grande repercussão nacional e internacional, liderados por \emph{Ainda Estou Aqui} (229 threads hostis; 8,46\%), \emph{Cidade de Deus} (151; 7,25\%), \emph{Central do Brasil} (53; 6,26\%), \emph{Ratatoing} (46; 6,14\%), \emph{Tropa de Elite} (44; 8,46\%), \emph{Bacurau} (43; 4,64\%) e \emph{O Auto da Compadecida} (41; 10,10\%). Já entre filmes com $\ge 50$ threads, lideram em taxa proporcional títulos fortemente atrelados a figuras públicas ou polêmicas culturais, como \emph{Meninas Não Choram} (17,74\%), \emph{Neymar: O Caos Perfeito} (15,52\%), \emph{Silvio} (12,16\%), \emph{Bruna Surfistinha} (10,96\%) e \emph{Tropa de Elite 2} (10,26\%).
-
-\textbf{Engajamento:} A Fig.~\ref{fig:pop_eng}B refuta a hipótese de que a hostilidade seja recompensada com mais curtidas na plataforma. Embora threads com insulto direto acumulem quase o \textbf{dobro de comentários} (média 3,80, mediana 2,0 vs.\ média 1,99, mediana 1,0 em threads sem conflito; Mann-Whitney $p = 6,2 \times 10^{-44}$), o número de curtidas da review é \textbf{menor} em threads hostis: a mediana cai de 3,0 likes (IQR 1--10, média 27,01) para 1,0 like (IQR 0--5, média 25,29 em insulto direto e 15,51 em sarcasmo; Mann-Whitney $p = 2,4 \times 10^{-38}$). Ou seja, o conflito gera mais respostas reativas, mas não maior aprovação comunitária.
-
-\begin{figure*}[t]
-  \centering
   \includegraphics[width=0.92\textwidth]{figs/fig09_popularity_and_engagement.png}
-  \caption{Popularidade e engajamento ($N = 35.464$ threads): (A) crescimento do \emph{ad hominem} e queda do ataque à obra conforme a visibilidade do filme aumenta; (B) aumento expressivo do volume de comentários sem recompensa em likes em threads tóxicas.}
+  \caption{Teste de H5 ($N = 35.464$ threads): (A) crescimento do \emph{ad hominem} e queda do ataque à obra conforme a visibilidade do filme aumenta; (B) aumento expressivo do volume de comentários sem recompensa em likes em threads tóxicas.}
   \label{fig:pop_eng}
 \end{figure*}
 
-\textbf{``Haters Seriais'' vs.\ Fenômeno Orgânico:} Cruzando os comentários das 2.023 threads hostis (excluindo auto-respostas dos autores das reviews), investigamos se a agressividade decorre de poucos usuários reincidentes (Tabela~\ref{tab:serial_haters}). Os dados \textbf{refutam a hipótese de ``haters seriais''}: entre os 3.396 comentadores únicos presentes em threads com \emph{ad hominem}, \textbf{88,66\% (3.011 usuários)} aparecem em apenas uma única thread hostil, apenas 0,68\% (23 usuários) aparecem em $\ge 5$ threads (máximo de 14), o top 1\% responde por apenas 4,57\% das ocorrências e o índice de Gini é muito baixo ($\text{Gini} = 0,135$) --- substancialmente \textbf{menor} que a concentração observada na participação geral de comentários (27.044 usuários, $\text{Gini} = 0,400$, top 1\% = 14,98\%, máximo = 522 threads). Padrão ainda mais difuso ocorre entre os 1.903 autores de reviews alvejados (95,38\% atingidos uma única vez, $\text{Gini} = 0,057$). A toxicidade no Letterboxd brasileiro é, portanto, um fenômeno \textbf{orgânico e situacional}, acionado por gatilhos pontuais em usuários comuns.
+\subsection{H5---Popularidade, Engajamento e Análise Multivariada}
+\textbf{Popularidade (``Furando a Bolha''):} Conforme a Fig.~\ref{fig:pop_eng}A, confirmamos a primeira parte de H5: à medida que um filme transita do nicho cinefílico ($< 2\text{k}$ views) ao sucesso \emph{mainstream} ($\ge 50\text{k}$ views), a taxa de ataques hostis à obra \textbf{cai} de 16,51\%--18,12\% para 10,48\%, enquanto o \emph{ad hominem} entre usuários \textbf{cresce monotonicamente} de \textbf{4,15\%} ($<2\text{k}$) para 5,07\% ($2\text{k}$--$10\text{k}$), 5,29\% ($10\text{k}$--$50\text{k}$) e \textbf{7,03\%} ($\ge 50\text{k}$; $\chi^2 = 51,46, p = 3,9 \times 10^{-11}, \text{OR} = 1,75$). Em termos de volume absoluto, o conflito concentra-se em títulos de grande repercussão nacional e internacional, liderados por \emph{Ainda Estou Aqui} (229 threads hostis; 8,46\%), \emph{Cidade de Deus} (151; 7,25\%), \emph{Central do Brasil} (53; 6,26\%), \emph{Ratatoing} (46; 6,14\%), \emph{Tropa de Elite} (44; 8,46\%), \emph{Bacurau} (43; 4,64\%) e \emph{O Auto da Compadecida} (41; 10,10\%). Já entre filmes com $\ge 50$ threads, lideram em taxa proporcional títulos fortemente atrelados a figuras públicas ou polêmicas culturais, como \emph{Meninas Não Choram} (17,74\%), \emph{Neymar: O Caos Perfeito} (15,52\%), \emph{Silvio} (12,16\%), \emph{Bruna Surfistinha} (10,96\%) e \emph{Tropa de Elite 2} (10,26\%).
+
+\textbf{Engajamento:} A segunda parte de H5 apresenta resultado misto (Fig.~\ref{fig:pop_eng}B). Por um lado, threads com insulto direto acumulam quase o \textbf{dobro de comentários} (média 3,80, mediana 2,0 vs.\ média 1,99, mediana 1,0 em threads sem conflito; Mann-Whitney $p = 6,2 \times 10^{-44}$). Por outro lado, \textbf{refuta-se a hipótese de recompensa em curtidas}: a mediana de likes da review cai de 3,0 (IQR 1--10, média 27,01) em threads sem conflito para 1,0 (IQR 0--5, média 25,29 em insulto direto e 15,51 em sarcasmo; Mann-Whitney $p = 2,4 \times 10^{-38}$). Ou seja, a hostilidade amplifica respostas reativas, mas não gera maior aprovação comunitária.
+
+\textbf{Análise Multivariada (Regressão Logística):} Como as variáveis analisadas em H1--H5 se sobrepõem na prática (por exemplo, filmes políticos tendem a ter maior alcance e threads mais longas), ajustamos uma regressão logística multivariada sobre todas as $n = 33.424$ threads com nota (1.941 eventos; pseudo-$R^2$ de McFadden $= 0,1024$; $\text{AUC-ROC} = 0,7288$) para medir o impacto independente de cada preditor controlando simultaneamente pelos demais e pelo volume de respostas ($\ln(1 + \text{Comentários})$), conforme a Tabela~\ref{tab:logreg}.
 
 \begin{table}[t]
 \centering
-\caption{Concentração por Usuário (Anonimizada): Participação Geral vs.\ Threads com Agressividade Interpessoal}
-\label{tab:serial_haters}
-\scriptsize
-\begin{tabularx}{\columnwidth}{@{}lrrrr@{}}
-\toprule
-\textbf{Subconjunto de Usuários} & \textbf{Únicos} & \textbf{1 Ocorr.} & \textbf{Top 1\%} & \textbf{Gini} \\
-\midrule
-Comentadores (todas as threads) & 27.044 & 72,77\% & 14,98\% & 0,400 \\
-Comentadores (threads \emph{Ad Hom.}) & 3.396 & 88,66\% & 4,57\% & 0,135 \\
-Comentadores (insulto direto) & 2.671 & 89,70\% & 4,47\% & 0,124 \\
-Autores alvejados (\emph{Ad Hom.}) & 1.903 & 95,38\% & 3,46\% & 0,057 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\textbf{Análise Multivariada (Regressão Logística):} Para verificar quais fatores permanecem estatisticamente significativos quando avaliados em conjunto --- e garantindo que não sejam meros artefatos do tamanho da thread --- ajustamos uma regressão logística sobre todas as $n = 33.424$ threads com nota (1.941 eventos; pseudo-$R^2$ de McFadden $= 0,1024$; $\text{AUC-ROC} = 0,7288$), apresentada na Tabela~\ref{tab:logreg}.
-
-\begin{table}[t]
-\centering
-\caption{Regressão Logística Multivariada Prevendo Presença de \emph{Ad Hominem} na Thread ($n = 33.424$; $\text{AUC} = 0,729$; $R^2_{\text{McF}} = 0,102$)}
+\caption{Regressão Logística Multivariada para Presença de \emph{Ad Hominem} ($n = 33.424$; $\text{AUC} = 0,729$; $R^2_{\text{McF}} = 0,102$)}
 \label{tab:logreg}
 \scriptsize
-\begin{tabularx}{\columnwidth}{@{}lrrr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
 \toprule
 \textbf{Preditor} & \textbf{$\text{OR}_{\text{ajust}}$} & \textbf{IC 95\%} & \textbf{$p$-valor} \\
 \midrule
-Divergência Muito Abaixo ($\Delta \le -2,0\star$) & \textbf{3,335} & [2,87; 3,87] & $<10^{-50}$ \\
-Review Provoca/Insulta Público & \textbf{2,778} & [1,98; 3,91] & $4,3\times 10^{-9}$ \\
+Divergência ($\Delta \le -2,0\star$) & \textbf{3,335} & [2,87; 3,87] & $<10^{-50}$ \\
+Review provoca/insulta público & \textbf{2,778} & [1,98; 3,91] & $4,3\times 10^{-9}$ \\
 Controle: $\ln(1 + \text{Comentários})$ & \textbf{2,508} & [2,30; 2,74] & $<10^{-90}$ \\
-Ataque Hostil à Obra (\texttt{HARSH}) & \textbf{1,949} & [1,70; 2,24] & $<10^{-20}$ \\
-Divergência Abaixo ($-2,0 < \Delta \le -0,8\star$) & \textbf{1,774} & [1,57; 2,01] & $<10^{-18}$ \\
-Crítica Construtiva à Obra (\texttt{MILD}) & 1,462 & [1,29; 1,66] & $3,4\times 10^{-9}$ \\
-Choque Idiomático (\texttt{EN$\rightarrow$PT/Cross}) & \textbf{1,336} & [1,13; 1,58] & $5,7\times 10^{-4}$ \\
+Ataque hostil à obra (\texttt{HARSH}) & \textbf{1,949} & [1,70; 2,24] & $<10^{-20}$ \\
+Divergência ($-2,0 < \Delta \le -0,8\star$) & \textbf{1,774} & [1,57; 2,01] & $<10^{-18}$ \\
+Crítica construtiva (\texttt{MILD}) & 1,462 & [1,29; 1,66] & $3,4\times 10^{-9}$ \\
+Choque idioma (\texttt{EN$\rightarrow$PT/Cross}) & \textbf{1,336} & [1,13; 1,58] & $5,7\times 10^{-4}$ \\
 Popularidade ($\log_{10} \text{Views}$) & \textbf{1,183} & [1,09; 1,28] & $2,8\times 10^{-5}$ \\
-Macro-Tema Política/História & 1,060 & [0,92; 1,22] & $0,409$ (n.s.) \\
-Perfil K-Means \emph{Polarizing} & 1,016 & [0,89; 1,16] & $0,822$ (n.s.) \\
-Review com Ironia/Meme & \textbf{0,474} & [0,41; 0,55] & $<10^{-21}$ \\
-Crítica Longa ($\ge 100$ palavras) & \textbf{0,333} & [0,29; 0,38] & $<10^{-50}$ \\
+Macro-Tema Política/História & 1,060 & [0,92; 1,22] & $0,409$ \\
+Perfil K-Means \emph{Polarizing} & 1,016 & [0,89; 1,16] & $0,822$ \\
+Review com ironia/meme & \textbf{0,474} & [0,41; 0,55] & $<10^{-21}$ \\
+Crítica longa ($\ge 100$ palavras) & \textbf{0,333} & [0,29; 0,38] & $<10^{-50}$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -416,16 +400,16 @@ Crítica Longa ($\ge 100$ palavras) & \textbf{0,333} & [0,29; 0,38] & $<10^{-50}
 Os coeficientes revelam uma nuance teórica valiosa. Mesmo controlando rigorosamente pela exposição ($\ln(1+\text{Comentários})$, $\text{OR} = 2,51$), os gatilhos comportamentais e contextuais permanecem fortíssimos: \textbf{divergência extrema abaixo da média} ($\text{OR} = 3,34$), provocação ao público ($\text{OR} = 2,78$), ataque hostil à obra ($\text{OR} = 1,95$), choque idiomático \texttt{EN$\rightarrow$PT} ($\text{OR} = 1,34$) e popularidade ($\text{OR} = 1,18$ por ordem de grandeza em views), bem como os dois amortecedores --- \textbf{crítica longa} reduzindo a chance ajustada em \textbf{67\%} ($\text{OR} = 0,333$) e \textbf{ironia/meme} em \textbf{53\%} ($\text{OR} = 0,474$). Por outro lado, as variáveis de nível de filme (\emph{Política/História}, $p = 0,409$; e perfil \emph{Polarizing}, $p = 0,822$) perdem significância direta no modelo completo. Isso indica um mecanismo de \textbf{mediação}: filmes políticos e polarizados concentram mais hostilidade bivariada porque induzem mais avaliações fortemente discrepantes ($\Delta \le -2,0\star$), atraem maior público \emph{mainstream} e geram threads mais longas, e não por um efeito isolado independente dessas dinâmicas.
 
 % ==============================================================================
-\section{Limitações, Ameaças à Validade e Trabalhos Futuros}
+\section{Limitações e Trabalhos Futuros}
 \label{sec:limitacoes}
 % ==============================================================================
 
-Apesar da escala quase exaustiva ($N = 70.920$, 99,78\% do corpus alvo), algumas limitações devem ser consideradas:
+Embora os resultados forneçam um panorama empírico abrangente ($N = 70.920$, 99,78\% do corpus alvo), é importante reconhecer as limitações deste trabalho. Em particular, entendemos que, no formato atual, o estudo ainda não reúne todos os protocolos de validação manual exigidos para uma publicação em conferência ou periódico científico de alto impacto; ainda assim, representa um exercício metodológico e analítico sólido, reprodutível e significativo no escopo de um Trabalho de Conclusão de Curso de graduação. As principais limitações e direções de continuidade são:
 \begin{enumerate}
-  \item \textbf{Validação Humana e Concordância de Modelo:} A rotulagem em escala baseou-se em um único modelo (\texttt{mistral-small:22b}), apoiada por validação multi-modelo completa nos 660 macro-temas ($\kappa = 0,640$) e por um piloto de $N=20$ na tarefa de agressividade. Embora o protocolo cego e a coerência monotônica dos resultados fortaleçam a validade de construto, a anotação manual de uma amostra estratificada (\emph{gold set} humano de 300--500 threads) é o passo prioritário futuro para calibrar precisão e revocação, sobretudo na fronteira entre sarcasmo passivo-agressivo e debate vigoroso.
+  \item \textbf{Validação Humana em Larga Escala:} A classificação de agressividade em escala baseou-se em um único modelo (\texttt{mistral-small:22b}), apoiada por concordância multi-modelo integral nos 660 macro-temas ($\kappa = 0,640$) e por um piloto estratificado de $N=20$ na tarefa de agressividade. Como trabalho futuro prioritário para eventual submissão científica, planeja-se construir um conjunto anotado manualmente (\emph{gold set} humano de 300--500 threads) para mensurar formalmente precisão e revocação, especialmente na fronteira entre sarcasmo passivo-agressivo e debate vigoroso.
+  \item \textbf{Caracterização Discursiva em Filmes Politizados e Polarizadores:} Uma frente promissora de continuidade é aprofundar a análise qualitativa e discursiva dos ataques agressivos especificamente nos filmes de temáticas politizadas (\emph{Política, História \& Justiça Social}) e nas obras do perfil \emph{Polarizing}, caracterizando os tipos de argumentos mobilizados, os alvos retóricos recorrentes e o papel de debates extracinematográficos na escalada de hostilidade.
   \item \textbf{Cobertura de Paginação e Truncamento de Threads:} No POC I, o limite de paginação web do Letterboxd ($\approx$20\,k reviews) restringiu a coleta integral em cerca de 3\% dos títulos mais populares; na inferência via LLM, threads extensas foram limitadas aos primeiros 35 comentários por restrição de janela de contexto.
-  \item \textbf{Escopo Geográfico e Temporal:} O recorte retrata um corte transversal do cinema brasileiro até o início de 2025. Como o ambiente cultural evolui com premiações e debates públicos, coletas longitudinais e comparações com outras cinematografias (ex.: cinema argentino, sul-coreano ou norte-americano) permitirão testar a generalização do ``nacionalismo defensivo'' e do ``efeito isca''.
-  \item \textbf{Atribuição por Comentário na Análise de Usuários:} A análise de ``haters seriais'' considerou todos os terceiros comentadores presentes em threads classificadas como hostis, visto que o schema da LLM reporta o nível de agressividade e a contagem de comentários hostis no nível da thread (e não por autor individual de comentário). Ainda assim, o limite superior de concentração obtido ($\text{Gini} = 0,135$) reforça com folga a natureza orgânica do fenômeno.
+  \item \textbf{Escopo Geográfico e Temporal:} O recorte retrata um corte transversal do cinema brasileiro até o início de 2025. Coletas longitudinais e comparações com outras cinematografias (ex.: cinema argentino, sul-coreano ou norte-americano) permitirão verificar se o ``nacionalismo defensivo'' e o ``efeito isca'' se reproduzem em outros contextos culturais.
 \end{enumerate}
 
 % ==============================================================================
@@ -433,9 +417,9 @@ Apesar da escala quase exaustiva ($N = 70.920$, 99,78\% do corpus alvo), algumas
 \label{sec:conclusao}
 % ==============================================================================
 
-Este trabalho completou o ciclo de investigação sobre o cinema brasileiro no Letterboxd iniciado no POC I \cite{Trigueiro2025POC1} e aprofundado no \emph{WebMedia'2025} \cite{Trigueiro2025WebMedia}, avançando da engenharia de dados e auditoria de notas para a compreensão das interações sociais via LLMs. Ao combinar enriquecimento assíncrono com consistência temporal (\texttt{boxdspiderv2}), consenso multi-LLM em 10 macro-temas ($\kappa = 0,640$), detecção granular de idiomas em 145.696 textos e classificação cega em $N = 70.920$ registros (99,78\% do corpus nos 660 filmes mais debatidos), demonstramos que separar crítica cultural de ataque interpessoal transforma a leitura do ecossistema.
+Este trabalho completou o ciclo de investigação sobre o cinema brasileiro no Letterboxd iniciado no POC I \cite{Trigueiro2025POC1} e aprofundado no \emph{WebMedia'2025} \cite{Trigueiro2025WebMedia}, avançando da engenharia de dados e auditoria de notas para a compreensão das interações sociais via LLMs. Ao combinar enriquecimento assíncrono com consistência temporal (\texttt{boxdspiderv2} \cite{RepoBoxdSpiderV2}), consenso multi-LLM em 10 macro-temas ($\kappa = 0,640$), detecção granular de idiomas em 145.696 textos e classificação cega em $N = 70.920$ registros (99,78\% do corpus nos 660 filmes mais debatidos), demonstramos que separar crítica cultural de ataque interpessoal transforma a leitura do ecossistema.
 
-O Letterboxd brasileiro não é um ambiente predominantemente tóxico --- 90,54\% das discussões são amigáveis e a comunidade tolera bem críticas negativas construtivas (6,39\% de \emph{ad hominem}) ---, mas episódios de agressividade pessoal (5,70\% das 35.464 threads; 7,91\% nas threads com $\ge 2$ comentários) emergem de forma altamente estruturada diante de quatro gatilhos: (1) dissonância negativa severa frente ao consenso ($\Delta \le -2,0\star \Rightarrow 19,58\%$, $\text{OR}_{\text{ajust}} = 3,34$); (2) contágio de ataques hostis à obra ($\text{OR}_{\text{ajust}} = 1,95$); (3) ``nacionalismo defensivo'' contra avaliações negativas em inglês respondidas em português (36,90\% de \emph{ad hominem}, $\text{OR} = 6,10$); e (4) exposição em títulos \emph{mainstream} ($\ge 50\text{k}$ views). Paralelamente, humor/ironia ($\text{OR}_{\text{ajust}} = 0,47$) e crítica longa fundamentada ($\text{OR}_{\text{ajust}} = 0,33$) exercem forte papel protetor, enquanto as análises de engajamento e concentração por usuário demonstram que a hostilidade não é premiada em curtidas e origina-se organicamente em usuários comuns, e não em ``haters seriais''.
+O Letterboxd brasileiro não é um ambiente predominantemente tóxico --- 90,54\% das discussões são amigáveis e a comunidade tolera bem críticas negativas construtivas (6,39\% de \emph{ad hominem}) ---, mas episódios de agressividade pessoal (5,70\% das 35.464 threads; 7,91\% nas threads com $\ge 2$ comentários) emergem de forma altamente estruturada diante de quatro gatilhos: (1) dissonância negativa severa frente ao consenso ($\Delta \le -2,0\star \Rightarrow 19,58\%$, $\text{OR}_{\text{ajust}} = 3,34$); (2) contágio de ataques hostis à obra ($\text{OR}_{\text{ajust}} = 1,95$); (3) ``nacionalismo defensivo'' contra avaliações negativas em inglês respondidas em português (36,90\% de \emph{ad hominem}, $\text{OR} = 6,10$); e (4) exposição em títulos \emph{mainstream} ($\ge 50\text{k}$ views). Paralelamente, humor/ironia ($\text{OR}_{\text{ajust}} = 0,47$) e crítica longa fundamentada ($\text{OR}_{\text{ajust}} = 0,33$) exercem forte papel protetor, e a análise de engajamento demonstra que a hostilidade gera mais respostas reativas sem ser recompensada em curtidas.
 
 % ================== REFERENCIAS ==================
 \bibliographystyle{IEEEtran}
@@ -446,7 +430,7 @@ O Letterboxd brasileiro não é um ambiente predominantemente tóxico --- 90,54\
 \section{Schema Estruturado e Regras de Anotação Cega}
 \label{app:schema}
 
-Para garantir reprodutibilidade e prevenir vazamento de variáveis (\emph{blind prompting}), o script \texttt{classify\_reviews\_aggressiveness.py} submete a cada chamada do Ollama (\texttt{mistral-small:22b}, \texttt{temperature=0.0}) apenas título, ano, sinopse curta (até 280 caracteres), texto da review e até 35 comentários em ordem cronológica (sinalizando \texttt{[AUTOR DA REVIEW]} quando aplicável), omitindo notas, likes, gêneros, macro-temas e idioma. As instruções de sistema especificam que referências à violência ou temas pesados do enredo não configuram ataque, e impõem o JSON Schema abaixo (reviews singulares utilizam exclusivamente os três primeiros campos):
+Para garantir reprodutibilidade e prevenir vazamento de variáveis (\emph{blind prompting}), o script \texttt{classify\_reviews\_aggressiveness.py} \cite{RepoPOC2Letterboxd} submete a cada chamada do Ollama (\texttt{mistral-small:22b}, \texttt{temperature=0.0}) apenas título, ano, sinopse curta (até 280 caracteres), texto da review e até 35 comentários em ordem cronológica (sinalizando \texttt{[AUTOR DA REVIEW]} quando aplicável), omitindo notas, likes, gêneros, macro-temas e idioma. As instruções de sistema especificam que referências à violência ou temas pesados do enredo não configuram ataque, e impõem o JSON Schema abaixo (reviews singulares utilizam exclusivamente os três primeiros campos):
 
 \begin{lstlisting}[language=]
 {
