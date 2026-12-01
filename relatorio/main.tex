@@ -50,14 +50,14 @@
 \widowpenalty=4000
 \emergencystretch=2.2em
 \raggedbottom
-\setlength{\dbltextfloatsep}{8pt plus 3pt minus 2pt}
-\setlength{\textfloatsep}{8pt plus 3pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
 
 \newcommand{\langpair}[2]{\texttt{#1}\,$\rightarrow$\,\texttt{#2}}
 
 % Estilo compacto para JSON Schema no Apendice
 \lstset{
-  basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont,
+  basicstyle=\ttfamily\fontsize{6.0}{6.8}\selectfont,
   breaklines=true,
   frame=single,
   rulecolor=\color{black!30},
@@ -169,7 +169,7 @@ Com relevância direta para o POC II, o estudo aplicou K-Means ($k=4$) sobre pro
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{figs/fig00_webmedia_profiles.png}
+  \includegraphics[width=0.92\columnwidth]{figs/fig00_webmedia_profiles.png}
   \caption{Quatro perfis de distribuição de estrelas identificados via K-Means no estudo WebMedia'2025 (adaptada em português de \cite{Trigueiro2025WebMedia}), reproduzidos integralmente nos 1.737 filmes como régua estrutural de polarização no POC II.}
   \label{fig:webmedia_profiles}
 \end{figure}
@@ -186,7 +186,7 @@ Para estabelecer um grupo de comparação que permita contrastar o tom de review
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{figs/fig01_pareto_concentration.png}
+  \includegraphics[width=0.92\columnwidth]{figs/fig01_pareto_concentration.png}
   \caption{Curva empírica de concentração de Pareto nos 1.737 filmes brasileiros: o corte analítico de $\ge 5$ threads retém 38,0\% dos filmes, mas concentra 95,78\% das threads e 96,33\% dos comentários.}
   \label{fig:pareto}
 \end{figure}
@@ -228,7 +228,7 @@ Os dois modelos atingiram sólida concordância interanotadores sobre os 660 fil
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{figs/fig02_macro_themes_distribution.png}
+  \includegraphics[width=0.92\columnwidth]{figs/fig02_macro_themes_distribution.png}
   \caption{Distribuição dos 10 macrotemas nos 660 filmes e nas 35.623 threads do corpus-alvo (consenso multi-LLM entre \texttt{mistral-small:22b} e \texttt{olmo-3.1:\allowbreak 32b-instruct}, $\kappa = 0,640$).}
   \label{fig:macro_themes_dist}
 \end{figure}
@@ -240,7 +240,7 @@ Aplicado aos \textbf{145.696 textos} do corpus-alvo (71.079 reviews e 74.617 com
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.84\textwidth]{figs/fig03_language_dynamics.png}
+  \includegraphics[width=0.77\textwidth]{figs/fig03_language_dynamics.png}
   \caption{Dinâmica linguística nos 145.696 textos do corpus-alvo detectados via \texttt{Lingua}: (A) comparação da distribuição de idiomas entre reviews e comentários; (B) composição das 35.623 threads, destacando os 24,1\% de interações multilíngues.}
   \label{fig:lang_dynamics}
 \end{figure*}
@@ -284,7 +284,7 @@ As associações categóricas foram avaliadas por testes qui-quadrado de indepen
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.84\textwidth]{figs/fig05_work_vs_people_overview.png}
+  \includegraphics[width=0.77\textwidth]{figs/fig05_work_vs_people_overview.png}
   \caption{Panorama geral da classificação cega ($N = 70.920$): (A) comparação do tom das reviews entre threads comentadas e reviews singulares; (B) prevalência e alvo da agressividade interpessoal (\emph{ad hominem}) nos comentários das 35.464 threads.}
   \label{fig:overview}
 \end{figure*}
@@ -336,7 +336,7 @@ Threads $\ge 2$ vs.\ $1$ coment. & 7,91\% / 4,02\% & --- & $\text{OR}=2,05^{***}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.84\textwidth]{figs/fig06_reviewer_rating_and_bait.png}
+  \includegraphics[width=0.77\textwidth]{figs/fig06_reviewer_rating_and_bait.png}
   \caption{Teste de H1 ($n = 33.424$ threads com nota atribuída): (A) queda estritamente monotônica do \emph{ad hominem} conforme a nota dada sobe; (B) forte assimetria do ``efeito isca'' em função da divergência $\Delta_{\text{rev}} = r_{\text{review}} - \mu_{\text{true}}$.}
   \label{fig:h1_bait}
 \end{figure*}
@@ -355,14 +355,14 @@ O resultado mais revelador emerge ao analisarmos a divergência em relação à 
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{figs/fig07_macro_themes_hostility.png}
+  \includegraphics[width=0.92\columnwidth]{figs/fig07_macro_themes_hostility.png}
   \caption{Comparação entre agressividade interpessoal (\emph{ad hominem} nos comentários) e ataque hostil à obra nas reviews nos 10 macrotemas ($N = 35.464$ threads).}
   \label{fig:themes_hostility}
 \end{figure}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.84\textwidth]{figs/fig08_polarization_and_language_clash.png}
+  \includegraphics[width=0.77\textwidth]{figs/fig08_polarization_and_language_clash.png}
   \caption{Análise de H2 e H3: (A) contraste entre ataque à obra e ataque pessoal nos 4 perfis K-Means exatos do WebMedia'2025 ($N = 35.464$ threads); (B) interação 2D de ``nacionalismo defensivo'' cruzando grupo de idioma e nota da review ($\le 2,5\star$ vs.\ $\ge 3,5\star$, excluindo reviews sem nota ou com $3,0\star$).}
   \label{fig:polar_lang}
 \end{figure*}
@@ -381,7 +381,7 @@ Ao estratificar essa dinâmica pela nota da review (interação 2D Idioma $\time
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.84\textwidth]{figs/fig09_contagion_irony_and_length.png}
+  \includegraphics[width=0.77\textwidth]{figs/fig09_contagion_irony_and_length.png}
   \caption{Teste de H4 ($N = 35.464$ threads): (A) contágio do tom da review original sobre o \emph{ad hominem} nos comentários; (B) associação amortecedora do humor/meme e da extensão textual fundamentada ($\ge 100$ palavras).}
   \label{fig:contagion}
 \end{figure*}
@@ -397,7 +397,7 @@ Em sentido inverso, identificamos dois relevantes \textbf{amortecedores retóric
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.84\textwidth]{figs/fig10_popularity_and_engagement.png}
+  \includegraphics[width=0.77\textwidth]{figs/fig10_popularity_and_engagement.png}
   \caption{Teste de H5 ($N = 35.464$ threads): (A) crescimento do \emph{ad hominem} e queda do ataque à obra conforme a visibilidade do filme aumenta; (B) mediana de curtidas (eixo esquerdo) e média de comentários (eixo direito) segundo o nível de toxicidade.}
   \label{fig:pop_eng}
 \end{figure*}
@@ -482,39 +482,28 @@ Para garantir reprodutibilidade e prevenir vazamento de variáveis (\emph{data l
 \begin{lstlisting}[language=]
 {
   "type": "object",
-  "required": [
-    "review_attack_on_work",
-    "review_attack_on_people",
-    "review_is_ironic_or_meme",
-    "thread_dynamics",
-    "comment_ad_hominem_level",
-    "ad_hominem_target",
-    "hostile_comments_count"
-  ],
+  "required": ["review_attack_on_work", "review_attack_on_people",
+    "review_is_ironic_or_meme", "thread_dynamics",
+    "comment_ad_hominem_level", "ad_hominem_target",
+    "hostile_comments_count"],
   "properties": {
-    "review_attack_on_work": {"type": "string",
-      "enum": ["NONE",
-        "MILD_OR_CONSTRUCTIVE_CRITIQUE",
-        "HARSH_HOSTILE_ATTACK_ON_WORK"]},
-    "review_attack_on_people": {"type": "string",
-      "enum": ["NONE",
-        "PROVOCATION_OR_SARCASM_TO_AUDIENCE",
-        "DIRECT_INSULT_TO_USERS_OR_GROUPS"]},
+    "review_attack_on_work": {"type": "string", "enum": ["NONE",
+      "MILD_OR_CONSTRUCTIVE_CRITIQUE",
+      "HARSH_HOSTILE_ATTACK_ON_WORK"]},
+    "review_attack_on_people": {"type": "string", "enum": ["NONE",
+      "PROVOCATION_OR_SARCASM_TO_AUDIENCE",
+      "DIRECT_INSULT_TO_USERS_OR_GROUPS"]},
     "review_is_ironic_or_meme": {"type": "boolean"},
-    "thread_dynamics": {"type": "string",
-      "enum": ["AGREEMENT_OR_FRIENDLY",
-        "CIVIL_DEBATE", "HOSTILE_TO_WORK_ONLY",
-        "INTERPERSONAL_CONFLICT"]},
-    "comment_ad_hominem_level": {"type": "string",
-      "enum": ["NONE",
-        "SARCASM_OR_PASSIVE_AGGRESSIVE",
-        "DIRECT_AD_HOMINEM_INSULT"]},
-    "ad_hominem_target": {"type": "string",
-      "enum": ["NONE", "REVIEW_AUTHOR",
-        "OTHER_COMMENTERS",
-        "BOTH_AUTHOR_AND_COMMENTERS"]},
-    "hostile_comments_count": {
-      "type": "integer", "minimum": 0}
+    "thread_dynamics": {"type": "string", "enum": [
+      "AGREEMENT_OR_FRIENDLY", "CIVIL_DEBATE",
+      "HOSTILE_TO_WORK_ONLY", "INTERPERSONAL_CONFLICT"]},
+    "comment_ad_hominem_level": {"type": "string", "enum": ["NONE",
+      "SARCASM_OR_PASSIVE_AGGRESSIVE",
+      "DIRECT_AD_HOMINEM_INSULT"]},
+    "ad_hominem_target": {"type": "string", "enum": ["NONE",
+      "REVIEW_AUTHOR", "OTHER_COMMENTERS",
+      "BOTH_AUTHOR_AND_COMMENTERS"]},
+    "hostile_comments_count": {"type": "integer", "minimum": 0}
   }
 }
 \end{lstlisting}
